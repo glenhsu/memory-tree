@@ -6,4 +6,5 @@
 - ④ Ship an English version of the skill file (`SKILL.en.md`)
 - ⑤ `templates/` for adopters to copy directly + LICENSE
 - ⑥ If git author is unset, set repo-level `git config user.name/email`, then `commit --amend --reset-author`
+- ⑦ After pushing, sync the repo back to the local skill dir (`~/.hermes/skills/<name>/`) — the runtime loads the LOCAL copy, so a GitHub-only update never takes effect (found live 2026-12-11: local was one commit behind). Verify with `diff -rq <local> <clone> --exclude=.git`
 - push fails with "could not read Username ... Device not configured" = gh logged in but git lacks the credential helper → fix once with `gh auth setup-git`
