@@ -19,14 +19,14 @@ Measured result from the first real migration (our own memory): `MEMORY.md` **13
 ## Tree Structure
 
 ```
-Root (what to do = scene)             <- MEMORY.md index, injected every turn
-└── Branch (how it's done = route)     <- mem-skill-<scene>.md, read on demand
-    ├── Leaf: one-line entry           <- small lessons / pitfalls / pointers
-    ├── Leaf: leaf file                <- full execution plan (SOP, skill usage)
-    └── Sub-branches (unlimited)       <- split when large enough, no depth limit
+Root layer 1 (main index)             <- MEMORY.md, injected every turn
+└── Root layer 2 (big scene)           <- big scenes grow sub-roots, roots of roots hold
+    └── Branch (route)                 <- mem-skill-<scene>.md, read once on the way down
+        └── Sub-branches (unlimited)   <- depth follows complexity
+            └── Leaf (terminus)        <- the execution plan: repeatable, single layer
 ```
 
-**Routing always goes coarse → fine**: identify the root → follow the branch → pick the leaf.
+**Routing always goes coarse → fine**: identify the root → follow the branch → pick the leaf. Read each layer exactly once — by the time you reach the leaf, upper layers are already in context, never read back up. The whole decision path is small files: read cost = path length × small file. That's human-like hierarchical thinking: recognize the category → narrow down → act.
 **Feedback after every task**: new experience settles back onto the same route — next time you start from a better path, and it compounds.
 
 ## Three Shape Constraints
@@ -72,6 +72,7 @@ Next similar task → start from the better path → smarter every time
 | Duplicates across branches | don't merge — each branch keeps its own context |
 | Freshness | none needed — the loop is the metabolism |
 | Retrieval | pure tree routing, no cross-linking |
+| Path reading | one-way, each layer read exactly once on the way down — no re-reading |
 | Split threshold | >~50 lines / 3KB → split one level down, unlimited depth |
 
 ## Compatibility

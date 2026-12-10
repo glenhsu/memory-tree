@@ -28,6 +28,9 @@ A scene-oriented memory architecture with an experience feedback loop — let an
 - **Branch = route / framework**: methodology, mounted skills, workflow steps for that scene — "how this kind of thing is usually done"
 - **Leaf = this task's execution plan**: concrete entries, pitfalls, decisions — "which experience to follow this time"
 - Routing always goes coarse → fine: identify root (one-sentence scene check) → follow branch (framework and skills) → pick leaf (best path for this run)
+- **Multi-layer roots (second decree, 2026-12-10)**: the root (scene identification) itself can split into many layers — the main index is layer-1 root; a big scene can grow sub-roots beneath it (e.g. "making videos" → separate roots for I-Ching / tech / investing videos), and roots of roots still hold — split when complexity demands, no preset ceiling
+- **Leaves are single-layer terminus (second decree, 2026-12-10)**: a leaf is one layer of "what to do" (execution plan, repeatable) — the leaf ends the path; no layers beneath it. An oversized leaf splits into multiple sibling leaves or gets promoted to a sub-branch, but the leaf itself is always the unit of execution
+- **One-way path reading, no re-reading (second decree, 2026-12-10)**: when executing, read each layer exactly once — root once → branch once → leaf once; by the time you're at the leaf, upper layers are already in context, **never read back up** — the whole decision path is small files, so read cost = path length × small file. That's human-like hierarchical thinking: recognize the category → narrow down → act
 - **Anti-pattern (forbidden)**: a memory sea (one file mixing every category) = a leaf pile with no trunk; every retrieval is a needle-in-a-haystack
 
 ### Three Shape Constraints
