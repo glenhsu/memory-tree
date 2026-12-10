@@ -1,6 +1,6 @@
 # 記憶樹（Memory Tree）
 
-English | **繁體中文**（[README.md](README.md) 為英文版）
+[English](README.md)｜**繁體中文**｜[简体中文](README.zh-CN.md)
 
 **場景導向的 AI 記憶架構＋經驗回饋閉環**——讓 AI 助手的長期記憶像一棵樹一樣生長：越用越專業，而不是所有資訊擠在一個 md 檔裡、每次大海撈針。
 

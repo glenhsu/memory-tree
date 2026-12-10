@@ -1,6 +1,6 @@
 # Memory Tree
 
-English | **[繁體中文](README.zh-TW.md)**
+English | **[简体中文](README.zh-CN.md)** | **[繁體中文](README.zh-TW.md)**
 
 **A scene-oriented memory architecture with an experience feedback loop for AI agents** — grow your agent's long-term memory like a tree: it gets smarter with every task, instead of cramming everything into one md file and fishing through it every time.
 
