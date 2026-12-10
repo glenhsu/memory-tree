@@ -107,7 +107,7 @@ memories/
 2. Sweep duplicates: an entry in both memory and a skill → change the memory side to a pointer; **do not merge across branches** — each branch keeps its own contextual version (the same lesson reads differently in different branch contexts); only "memory vs skill source-of-truth" duplicates are handled
 3. Sweep stale values: numeric decisions (counts / paths / versions) updated one by one
 4. Sweep dead content: superseded decisions always marked SUPERSEDED (kept, never deleted)
-5. **Two-way reconciliation**: ① index→file: every file an index line points to exists ② file→index: every mem-*.md in the directory is referenced by some index line. Orphan files and dangling pointers are handled in the same pass: keep → add to the index; retired → mark SUPERSEDED. One-line shell: `comm -3 <(ls *.md | sort) <(grep -o '[a-z-]*\.md' MEMORY.md | sort -u)` (read the diff with judgment: root files MEMORY.md/USER.md not being in the index is normal; template lines containing `<>` produce a false orphan `.md`, ignore)
+5. **Two-way reconciliation**: ① index→file: every file an index line points to exists ② file→index: every mem-*.md in the directory is referenced by some index line. Orphan files and dangling pointers are handled in the same pass: keep → add to the index; retired → mark SUPERSEDED. One-line **bash** (don't port to sh — process substitution is a syntax error in dash/sh, but that's a loud failure caught on the spot, not worth POSIX-ifying): `comm -3 <(ls *.md | sort) <(grep -o '[a-zA-Z0-9_-]*\.md' MEMORY.md | sort -u)` (read the diff with judgment: root files MEMORY.md/USER.md not being in the index is normal; template lines containing `<>` produce a false orphan `.md`, ignore)
 
 ## Retrieval = Pure Tree Routing
 
