@@ -41,7 +41,7 @@ A scene-oriented memory architecture with an experience feedback loop — let an
 - **Two leaf forms**:
   ① **One-line entry** = small lesson / pitfall / pointer (the plan itself lives in a project folder or a skill)
   ② **Leaf file** = full execution plan (operating SOP, usage of a specific skill) — when a plan is too big for one line, let the leaf become its own file `mem-skill-<scene>-<leaf>.md`, and leave a "plan name + one-line essence + filename" pointer on the branch. Leaves need not be crammed into one line, and won't inflate into a second memory sea
-- **Two-tier quality gate**: by importance, only [decided] (explicitly stated by the user, never deleted) and [verified] (executed and validated, updatable on new evidence) enter the leaves — everything else is not recorded. Unverified assumptions don't enter the tree; they get promoted after validation. The tree only carries ripe fruit
+- **Two-tier quality gate**: by importance, only [decided] (explicitly stated by the user, never silently deleted — superseded ones get marked SUPERSEDED) and [verified] (executed and validated, updatable on new evidence) enter the leaves — everything else is not recorded. Unverified assumptions don't enter the tree; they get promoted after validation. The tree only carries ripe fruit
 - **Freshness**: don't worry about half-lives — skills in active use update themselves; the loop is the metabolism (use it or lose it). No separate freshness marking needed
 - **Cold-start protocol (no matching branch / leaf on the tree)**:
   ① Decide: "new scene" or "new leaf on an existing branch"
@@ -101,7 +101,7 @@ memories/
 1. Measure every file's line count: split those over threshold
 2. Sweep duplicates: an entry in both memory and a skill → change the memory side to a pointer; **do not merge across branches** — each branch keeps its own contextual version (the same lesson reads differently in different branch contexts); only "memory vs skill source-of-truth" duplicates are handled
 3. Sweep stale values: numeric decisions (counts / paths / versions) updated one by one
-4. Sweep dead content: superseded decisions deleted or marked SUPERSEDED
+4. Sweep dead content: superseded decisions always marked SUPERSEDED (kept, never deleted)
 
 ## Retrieval = Pure Tree Routing
 
