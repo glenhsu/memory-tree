@@ -1,7 +1,11 @@
 ---
 name: memory-tree
 description: Memory Tree — scene-oriented memory routing with an experience feedback loop (scene root → route branches, unlimited depth → execution-plan leaves).
-author: Hermes Agent
+author: glenhsu
+metadata:
+  hermes:
+    tags: [memory, context-management, experience-loop, scene-tree]
+    related_skills: [hermes-agent, llm-quality]
 license: MIT
 ---
 
@@ -12,7 +16,7 @@ A scene-oriented memory architecture with an experience feedback loop — let an
 ## When to Use
 
 - Reorganizing / splitting / restructuring memory files (MEMORY.md, USER.md)
-- When MEMORY.md exceeds ~60 lines (or ~3.5KB), proactively propose a split
+- When MEMORY.md exceeds ~50 lines (or ~3KB), proactively propose a split
 - When adding long-term memory: decide which layer and file it belongs to
 - After every task: experience feedback filing (step 3 of the loop)
 
@@ -103,7 +107,7 @@ memories/
 
 The tree never uses cross-linking (no full-text search aids either) — identify root → follow branch → pick leaf, single channel; when a leaf is missing, follow the cold-start protocol instead of searching.
 
-## Operational Pitfalls (proven in a live Hermes environment)
+## Operational Pitfalls (proven in a live Hermes environment — swap for your own platform's pitfalls elsewhere; the principles are universal: read before write, verify zero loss after migration)
 
 - Appending with patch glues lines at the file end — verify line count after every append
 - write_file refuses to overwrite existing files — read_file first
