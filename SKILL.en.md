@@ -19,6 +19,7 @@ A scene-oriented memory architecture with an experience feedback loop — let an
 - When MEMORY.md exceeds ~50 lines (or ~3KB), proactively propose a split
 - When adding long-term memory: decide which layer and file it belongs to
 - After every task: experience feedback filing (step 3 of the loop)
+- **Load references only right before executing memory-write operations** (`references/ops-pitfalls.md` — platform-specific pitfalls, saves tokens every turn; `references/publish-checklist.md` when publishing)
 
 ## Core Logic: Coarse-to-Fine Routing
 
@@ -43,7 +44,8 @@ A scene-oriented memory architecture with an experience feedback loop — let an
 
 - **Two leaf forms (no layers beneath a leaf — the leaf is the path's terminus; oversized leaves split into sibling leaves or get promoted to a sub-branch)**:
   ① **One-line entry** = small lesson / pitfall / pointer (the plan itself lives in a project folder or a skill)
-  ② **Leaf file** = full execution plan (operating SOP, usage of a specific skill) — when a plan is too big for one line, let the leaf become its own file `mem-skill-<scene>-<leaf>.md`, and leave a "plan name + one-line essence + filename" pointer on the branch. Leaves need not be crammed into one line, and won't inflate into a second memory sea
+  ③ **Leaf file** = full execution plan (operating SOP, usage of a specific skill) — when a plan is too big for one line, let the leaf become its own file `mem-leaf-<scene>-<leaf>.md`, and leave a "plan name + one-line essence + filename" pointer on the branch. Leaves need not be crammed into one line, and won't inflate into a second memory sea
+- **Naming spec (dual prefixes)**: sub-branch file = `mem-skill-<scene>-<subtopic>.md` (routing node), leaf file = `mem-leaf-<scene>-<leaf>.md` (execution terminus) — the two node types carry different prefixes, so a filename announces its own role while you're reading the index; existing sub-branch names stay untouched (backward compatible)
 - **Two-tier quality gate**: by importance, only [decided] (explicitly stated by the user, never silently deleted — superseded ones get marked SUPERSEDED) and [verified] (executed and validated, updatable on new evidence) enter the leaves — everything else is not recorded. Unverified assumptions don't enter the tree; they get promoted after validation. The tree only carries ripe fruit
 - **Freshness**: don't worry about half-lives — skills in active use update themselves; the loop is the metabolism (use it or lose it). No separate freshness marking needed
 - **Cold-start protocol (no matching branch / leaf on the tree)**:
@@ -71,14 +73,14 @@ A scene-oriented memory architecture with an experience feedback loop — let an
 
 ## Per-File Structure (three sections)
 
-1. **Iron rules** (1-3 lines): highest-priority, never-violate rules for this area
+1. **Iron rules** (1-3 lines, be frugal): highest-priority never-violate rules + **high-risk irreversible operations** (deletion, payments, send-type actions) — low-frequency but dangerous entries placed here automatically gain every-turn visibility
 2. **Index section** (if split): one line per child file, "`filename` | one-sentence description"
 3. **Content section**: topic entries, one per line, each carrying a source-of-truth pointer (skill file / README / config path)
 
 ## Write-Decision Tree (where new memory goes)
 
-1. Is it an iron rule / highest-priority behavioral constraint? → MEMORY.md itself (spends index budget — be frugal)
-2. Is it a scene's framework / workflow / pitfall? → into the matching scene node; no node → create `mem-skill-<scene>.md` + add one index line
+1. Is it an iron rule (highest-priority constraint + high-risk irreversible operation)? → the iron-rules zone of MEMORY.md itself (spends index budget — be frugal)
+2. Is it a scene's framework / workflow / pitfall? → into the matching scene node; no node → create `mem-skill-<scene>.md` + add one index line; **plan too big for one line → create `mem-leaf-<scene>-<leaf>.md`, leave a pointer on the branch**
 3. Cross-scene shared data? → into a resource-layer file
 4. Fine-grained pitfalls (commands / params / flows)? → first ask "is there a matching skill" — content covered by a skill lives in the skill as source of truth; memory keeps only a one-line pointer
 5. One-off details, incident history? → **don't record**
@@ -105,17 +107,12 @@ memories/
 2. Sweep duplicates: an entry in both memory and a skill → change the memory side to a pointer; **do not merge across branches** — each branch keeps its own contextual version (the same lesson reads differently in different branch contexts); only "memory vs skill source-of-truth" duplicates are handled
 3. Sweep stale values: numeric decisions (counts / paths / versions) updated one by one
 4. Sweep dead content: superseded decisions always marked SUPERSEDED (kept, never deleted)
+5. **Two-way reconciliation**: ① index→file: every file an index line points to exists ② file→index: every mem-*.md in the directory is referenced by some index line. Orphan files and dangling pointers are handled in the same pass: keep → add to the index; retired → mark SUPERSEDED. One-line shell: `comm -3 <(ls *.md | sort) <(grep -o '[a-z-]*\.md' MEMORY.md | sort -u)` (read the diff with judgment: root files MEMORY.md/USER.md not being in the index is normal; template lines containing `<>` produce a false orphan `.md`, ignore)
 
 ## Retrieval = Pure Tree Routing
 
 The tree never uses cross-linking (no full-text search aids either) — identify root → follow branch → pick leaf, single channel; when a leaf is missing, follow the cold-start protocol instead of searching.
 
-## Operational Pitfalls (proven in a live Hermes environment — swap for your own platform's pitfalls elsewhere; the principles are universal: read before write, verify zero loss after migration)
+## Operational Pitfalls
 
-- Appending with patch glues lines at the file end — verify line count after every append
-- write_file refuses to overwrite existing files — read_file first
-- When migrating, copy section by section; after the move grep the old file for zero residue and the new file for completeness (no lost entries)
-- The iron-rules section of MEMORY.md is never removed (highest-priority items corrected repeatedly by the user)
-- Read the actual text with skill_view before patching a SKILL.md — writing anchors from memory always fails
-- Skill frontmatter must include description (the whole operation is rejected without it)
-- A skill's delete must be the sole operation in a call (cannot batch with create) — rename = create new first, delete old in the next call
+**Platform-specific pitfalls moved to `references/ops-pitfalls.md` (load only before executing memory-write operations, saving tokens every turn); elsewhere, swap in your own platform's pitfalls. The principles are universal: read before write, verify zero loss after migration, patch glues lines at file end.**
