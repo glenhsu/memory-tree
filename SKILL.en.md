@@ -35,13 +35,13 @@ A scene-oriented memory architecture with an experience feedback loop — let an
 
 ### Three Shape Constraints
 
-1. **Branches branch indefinitely**: branches contain branches, unlimited layers by scale — big scene (coding) → sub-route (game / tooling / web) → grandchild route (framework-specific pitfalls) →… depth follows scale, no preset ceiling
+1. **Roots and branches both branch indefinitely**: branches contain branches, unlimited layers by scale — big scene (coding) → sub-route (game / tooling / web) → grandchild route (framework-specific pitfalls) →… depth follows scale, no preset ceiling (multi-layer roots follow the same rule: main index → big scene → roots of roots)
 2. **Parent-child stay on the same lineage**: parent and child layers must be semantically connected and hand off tasks — child files open by referring back to the parent context, and the parent's index line must match the child's content. A broken route = following the index but "can't find the leaf"
 3. **Breadth first, branch only when unique**: each layer should cover broadly — generic entries stay at the upper layer; only truly unique content, which would confuse the upper layer, opens a new branch. Before branching, ask: "Is this content unique enough? Would it sit fine one level up?" — avoid fragmentation = avoid waste
 
 ## Leaf Spec
 
-- **Two leaf forms**:
+- **Two leaf forms (no layers beneath a leaf — the leaf is the path's terminus; oversized leaves split into sibling leaves or get promoted to a sub-branch)**:
   ① **One-line entry** = small lesson / pitfall / pointer (the plan itself lives in a project folder or a skill)
   ② **Leaf file** = full execution plan (operating SOP, usage of a specific skill) — when a plan is too big for one line, let the leaf become its own file `mem-skill-<scene>-<leaf>.md`, and leave a "plan name + one-line essence + filename" pointer on the branch. Leaves need not be crammed into one line, and won't inflate into a second memory sea
 - **Two-tier quality gate**: by importance, only [decided] (explicitly stated by the user, never silently deleted — superseded ones get marked SUPERSEDED) and [verified] (executed and validated, updatable on new evidence) enter the leaves — everything else is not recorded. Unverified assumptions don't enter the tree; they get promoted after validation. The tree only carries ripe fruit
