@@ -1,0 +1,114 @@
+---
+name: memory-tree
+description: Memory Tree — scene-oriented memory routing with an experience feedback loop (scene root → route branches, unlimited depth → execution-plan leaves).
+author: Hermes Agent
+license: MIT
+---
+
+# Memory Tree
+
+A scene-oriented memory architecture with an experience feedback loop — let an AI assistant's long-term memory grow like a tree: identify the scene first (root), follow the route to find the method (branch), pick this task's execution plan (leaf); after completion, write new experience back to the same route. Smarter with every use, instead of fishing through a memory sea.
+
+## When to Use
+
+- Reorganizing / splitting / restructuring memory files (MEMORY.md, USER.md)
+- When MEMORY.md exceeds ~60 lines (or ~3.5KB), proactively propose a split
+- When adding long-term memory: decide which layer and file it belongs to
+- After every task: experience feedback filing (step 3 of the loop)
+
+## Core Logic: Coarse-to-Fine Routing
+
+> Follow what needs to be done (root), find the branch, then find the leaf (this task's execution plan).
+
+- **Root = what to do (scene)**: analysis / coding / video production / secretary tasks / new scenes — one root per scene
+- **Branch = route / framework**: methodology, mounted skills, workflow steps for that scene — "how this kind of thing is usually done"
+- **Leaf = this task's execution plan**: concrete entries, pitfalls, decisions — "which experience to follow this time"
+- Routing always goes coarse → fine: identify root (one-sentence scene check) → follow branch (framework and skills) → pick leaf (best path for this run)
+- **Anti-pattern (forbidden)**: a memory sea (one file mixing every category) = a leaf pile with no trunk; every retrieval is a needle-in-a-haystack
+
+### Three Shape Constraints
+
+1. **Branches branch indefinitely**: branches contain branches, unlimited layers by scale — big scene (coding) → sub-route (game / tooling / web) → grandchild route (framework-specific pitfalls) →… depth follows scale, no preset ceiling
+2. **Parent-child stay on the same lineage**: parent and child layers must be semantically connected and hand off tasks — child files open by referring back to the parent context, and the parent's index line must match the child's content. A broken route = following the index but "can't find the leaf"
+3. **Breadth first, branch only when unique**: each layer should cover broadly — generic entries stay at the upper layer; only truly unique content, which would confuse the upper layer, opens a new branch. Before branching, ask: "Is this content unique enough? Would it sit fine one level up?" — avoid fragmentation = avoid waste
+
+## Leaf Spec
+
+- **Two leaf forms**:
+  ① **One-line entry** = small lesson / pitfall / pointer (the plan itself lives in a project folder or a skill)
+  ② **Leaf file** = full execution plan (operating SOP, usage of a specific skill) — when a plan is too big for one line, let the leaf become its own file `mem-skill-<scene>-<leaf>.md`, and leave a "plan name + one-line essence + filename" pointer on the branch. Leaves need not be crammed into one line, and won't inflate into a second memory sea
+- **Two-tier quality gate**: by importance, only [decided] (explicitly stated by the user, never deleted) and [verified] (executed and validated, updatable on new evidence) enter the leaves — everything else is not recorded. Unverified assumptions don't enter the tree; they get promoted after validation. The tree only carries ripe fruit
+- **Freshness**: don't worry about half-lives — skills in active use update themselves; the loop is the metabolism (use it or lose it). No separate freshness marking needed
+- **Cold-start protocol (no matching branch / leaf on the tree)**:
+  ① Decide: "new scene" or "new leaf on an existing branch"
+  ② **Search the community's solutions first** (web search + official docs + GitHub issues)
+  ③ Synthesize an execution plan and execute; for a new scene also create a minimal node (iron rules + 3 lines) — never leave it blank
+  ④ **Write back after execution**: merge the generic solution found + our field corrections into a leaf entry or leaf file — external knowledge is internalized only after surviving real execution. The tree grows on two engines: your own scars + community wisdom
+
+## The Experience Feedback Loop (run it on every task)
+
+1. **Task arrives → identify root**: what scene is this → check the scene index in MEMORY.md → read the matching node
+2. **Execute → follow branch**: do it per the node's framework + mounted skills + workflow; trust the node, not impressions
+3. **Done → feed back to the same route** (the critical step; skip it and memory stops growing): new lessons / decisions / pitfalls get patched back into that scene's node file. Pitfalls at the skill level go into the matching skill (source-of-truth split: workflow pitfalls → skill; scene strategy → mem node). Write feedback in the same batch as the completion report — never "next time" (you'll forget next turn)
+4. **Branch matures → natural divergence**: too many entries on one branch → split into a sub-branch file (`mem-skill-<scene>-<subtopic>.md`), parent keeps a one-line pointer — that's how unlimited branching grows
+
+## Injection Mechanics and Split Thresholds
+
+- **MEMORY.md is injected into context every turn** — its size directly eats per-turn tokens, so it can only be an index
+- Child files are not injected; **read on demand** (one-time cost)
+- USER.md is injected every turn too — same rules apply
+- **Every file has dual identity**: it is indexed content to its parent, and an index to its children
+- **Split threshold: one file >~50 lines or >3KB → split one level down** — branching depth is unlimited
+- Child files live flat in the memory directory (avoid deep folders): scene tree = `mem-skill-<scene>.md`, sub-branch = `mem-skill-<scene>-<subtopic>.md`, deeper forks continue the segment naming
+- **Resource layer (cross-scene shared)**: service credentials / engine settings / GUI operations — not scenes; data shared across scenes, named `mem-<topic>.md`
+
+## Per-File Structure (three sections)
+
+1. **Iron rules** (1-3 lines): highest-priority, never-violate rules for this area
+2. **Index section** (if split): one line per child file, "`filename` | one-sentence description"
+3. **Content section**: topic entries, one per line, each carrying a source-of-truth pointer (skill file / README / config path)
+
+## Write-Decision Tree (where new memory goes)
+
+1. Is it an iron rule / highest-priority behavioral constraint? → MEMORY.md itself (spends index budget — be frugal)
+2. Is it a scene's framework / workflow / pitfall? → into the matching scene node; no node → create `mem-skill-<scene>.md` + add one index line
+3. Cross-scene shared data? → into a resource-layer file
+4. Fine-grained pitfalls (commands / params / flows)? → first ask "is there a matching skill" — content covered by a skill lives in the skill as source of truth; memory keeps only a one-line pointer
+5. One-off details, incident history? → **don't record**
+- File over threshold → split first, then write
+
+## Example Layout
+
+```
+memories/
+├── MEMORY.md                    # root index: iron rules + scene index + resource index
+├── mem-skill-analysis.md        # branch: analysis (verification framework / scenario planning)
+├── mem-skill-coding.md          # branch: coding (TDD pipeline / debugging)
+├── mem-skill-secretary.md       # branch: secretary tasks (triage / scheduling / weekly review)
+├── mem-skill-video.md           # branch: video production (pipeline source + QC rules)
+├── mem-skill-coding-game.md     # sub-branch: coding → game (split when over threshold)
+├── mem-services.md              # resource: services / credential locations
+├── mem-engines.md               # resource: local engines
+└── mem-vision.md                # resource: vision / GUI
+```
+
+## Periodic Review (pairs with the user's "full review" command)
+
+1. Measure every file's line count: split those over threshold
+2. Sweep duplicates: an entry in both memory and a skill → change the memory side to a pointer; **do not merge across branches** — each branch keeps its own contextual version (the same lesson reads differently in different branch contexts); only "memory vs skill source-of-truth" duplicates are handled
+3. Sweep stale values: numeric decisions (counts / paths / versions) updated one by one
+4. Sweep dead content: superseded decisions deleted or marked SUPERSEDED
+
+## Retrieval = Pure Tree Routing
+
+The tree never uses cross-linking (no full-text search aids either) — identify root → follow branch → pick leaf, single channel; when a leaf is missing, follow the cold-start protocol instead of searching.
+
+## Operational Pitfalls (proven in a live Hermes environment)
+
+- Appending with patch glues lines at the file end — verify line count after every append
+- write_file refuses to overwrite existing files — read_file first
+- When migrating, copy section by section; after the move grep the old file for zero residue and the new file for completeness (no lost entries)
+- The iron-rules section of MEMORY.md is never removed (highest-priority items corrected repeatedly by the user)
+- Read the actual text with skill_view before patching a SKILL.md — writing anchors from memory always fails
+- Skill frontmatter must include description (the whole operation is rejected without it)
+- A skill's delete must be the sole operation in a call (cannot batch with create) — rename = create new first, delete old in the next call
