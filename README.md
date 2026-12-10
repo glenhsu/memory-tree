@@ -73,6 +73,7 @@ Next similar task → start from the better path → smarter every time
 | Freshness | none needed — the loop is the metabolism |
 | Retrieval | pure tree routing, no cross-linking |
 | Path reading | one-way, each layer read exactly once on the way down — no re-reading |
+| Naming | dual prefixes: sub-branch `mem-skill-<scene>-<subtopic>.md`, leaf `mem-leaf-<scene>-<leaf>.md` — filenames self-declare their role |
 | Split threshold | >~50 lines / 3KB → split one level down, unlimited depth |
 
 ## Compatibility

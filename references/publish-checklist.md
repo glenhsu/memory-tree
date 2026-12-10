@@ -1,0 +1,9 @@
+# Publish Checklist — turn a working skill into a public repo (load only when publishing)
+
+- ① README in English as the main body + a language-switch line at the top; add `README.zh-TW.md` (Traditional) and `README.zh-CN.md` (Simplified) — all three cross-link each other (current language bold, others clickable, never self-link)
+- ② No keyword-stuffing section (reads as spam, hurts credibility) — discoverability comes from the About description + topics (GitHub searches names/descriptions/topics by default; README body needs `in:readme`)
+- ③ `gh repo edit --add-topic` to fill in topic tags (discoverability = topics + README body, two layers)
+- ④ Ship an English version of the skill file (`SKILL.en.md`)
+- ⑤ `templates/` for adopters to copy directly + LICENSE
+- ⑥ If git author is unset, set repo-level `git config user.name/email`, then `commit --amend --reset-author`
+- push fails with "could not read Username ... Device not configured" = gh logged in but git lacks the credential helper → fix once with `gh auth setup-git`
