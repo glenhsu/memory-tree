@@ -105,7 +105,6 @@ memories/
 2. Sweep duplicates: an entry in both memory and a skill → change the memory side to a pointer; **do not merge across branches** — each branch keeps its own contextual version (the same lesson reads differently in different branch contexts); only "memory vs skill source-of-truth" duplicates are handled
 3. Sweep stale values: numeric decisions (counts / paths / versions) updated one by one
 4. Sweep dead content: superseded decisions always marked SUPERSEDED (kept, never deleted)
-5. **External review intake (proven SOP, 2026-12-10)**: another agent/human reviews and raises findings → rule on each one (fix / defer as YAGNI — deferred items still get a written record) → sync in this order: ① local skill (source of truth) ② repo SKILL.md + SKILL.en.md (both languages, never skip one) ③ README structure diagram / decision table if touched ④ commit message numbered per finding (deferred ones marked "deferred") ⑤ push. **Iron rule: when changing how "the same thing" is phrased, grep the whole file for every mention and fix them in one pass** — reviews most often catch "the same thing stated differently in two places" (proven: the second decree updated only the core-logic section, missed the shape-constraints section, and the review caught it)
 
 ## Retrieval = Pure Tree Routing
 
