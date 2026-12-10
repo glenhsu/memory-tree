@@ -1,81 +1,89 @@
-# 記憶樹（Memory Tree）
+# Memory Tree
 
-**場景導向的 AI 記憶架構＋經驗回饋閉環**——讓 AI 助手的長期記憶像一棵樹一樣生長：越用越專業，而不是所有資訊擠在一個 md 檔裡、每次大海撈針。
+**[English](README.md) | 繁體中文**
 
-English: A scene-oriented memory architecture with an experience feedback loop for AI agents. Organize long-term memory as a tree (scene → route → leaf), grow it through a per-task feedback cycle, and keep the index small while details load on demand.
+**A scene-oriented memory architecture with an experience feedback loop for AI agents** — grow your agent's long-term memory like a tree: it gets smarter with every task, instead of cramming everything into one md file and fishing through it every time.
 
-## 解決什麼問題
+中文：場景導向的 AI 記憶架構＋經驗回饋閉環——讓 AI 助手的長期記憶像一棵樹生長：接任務先認場景（樹根），順著路線找方法（樹枝），摘取執行方案（樹葉），做完把經驗寫回同一條路線。
 
-常見的 agent 記憶是單一大檔（如 `MEMORY.md`），每回合全量注入 context。問題：
+## The Problem
 
-- 檔案一下就滿，token 預算被記憶吃光
-- 所有類別資訊混在一起，找東西靠大海撈針
-- 經驗沒有歸位的地方——做完就散失，永遠從零開始
+The common pattern for agent memory is one big file (e.g. `MEMORY.md`) injected into context every turn:
 
-**記憶樹**的答案：索引與內容分層、經驗按場景歸位、每次任務回饋同一條路線。
+- It fills up fast, eating your token budget
+- Everything is mixed together — finding anything is needle-in-a-haystack
+- Experience has nowhere to settle — it evaporates after each task, and you start from zero forever
 
-實際轉換成果（本機記憶第一次樹化）：`MEMORY.md` **13.6KB → 1.9KB（-86%）**，每回合注入成本大幅下降；拆成 10 個檔案後單檔最大 4.3KB、零條目丟失；從此單檔永不超過 3KB 閾值——**亂（場景歸位）、大（閾值拆分）、耗 token（索引注入）三個問題一次解決**。
+**Memory Tree** answers with: layered index vs. content, experiences filed by scene, and every task feeding lessons back to its own route.
 
-## 樹的結構
+Measured result from the first real migration (our own memory): `MEMORY.md` **13.6KB → 1.9KB (-86%)** per-turn injection cost; split into 10 files with the largest at 4.3KB and zero entries lost; no file ever exceeds the 3KB threshold again — **chaos (scene filing), growth (threshold splitting), token cost (index injection), all solved at once**.
 
-```
-樹根（要做什麼＝場景）        ← MEMORY.md 索引，每回合注入
-└── 樹枝（這類事怎麼做＝路線）  ← mem-skill-<場景>.md，用到才讀
-    ├── 樹葉：一行條目        ← 小經驗／小坑／指針
-    ├── 樹葉：葉檔案          ← 完整執行方案（SOP、skill 使用法）
-    └── 子樹枝（無限分岔）     ← 規模夠大才分化，深度不設限
-```
-
-**路由方向永遠由粗到細**：認樹根 → 順樹枝 → 摘樹葉。
-**做完回饋**：新經驗沉澱回同一條路線——下次直接取用，越用越專業。
-
-## 三條形狀約束
-
-1. **樹枝無限分岔**——深度跟著規模走，不預設上限
-2. **上下層同一脈承接**——父子語義連貫，路由不斷鏈（斷鏈＝找不到樹葉）
-3. **廣度優先、獨特才分岔**——通用條目留上層，真正獨特的才開分支，避免資訊浪費
-
-## 經驗回饋閉環
+## Tree Structure
 
 ```
-接任務 → 認樹根（查場景索引）
-   ↓
-執行 → 順樹枝（框架＋掛載 skills＋流程）
-   ↓
-樹上沒有？→ 冷啟動：先上網找大家的解法 → 執行
-   ↓
-做完 → 寫回同一條路線（定案＋實證才入樹）
-   ↓
-下次同類任務 → 直接走更好的路徑 → 越用越聰明
+Root (what to do = scene)             <- MEMORY.md index, injected every turn
+└── Branch (how it's done = route)     <- mem-skill-<scene>.md, read on demand
+    ├── Leaf: one-line entry           <- small lessons / pitfalls / pointers
+    ├── Leaf: leaf file                <- full execution plan (SOP, skill usage)
+    └── Sub-branches (unlimited)       <- split when large enough, no depth limit
 ```
 
-- **品質兩級制**：只有【定案】（用戶明示）與【實證】（做過且驗證）才寫進樹葉——未驗證的假設不進樹
-- **外部知識內化**：上網查到的解法經過實戰過濾才寫回——樹的成長靠「自己踩坑＋吸收社群」雙引擎
-- **閉環即代謝**：skill 有在用就會自動更新，不需另建時效管理
+**Routing always goes coarse → fine**: identify the root → follow the branch → pick the leaf.
+**Feedback after every task**: new experience settles back onto the same route — next time you start from a better path, and it compounds.
 
-## 快速開始
+## Three Shape Constraints
 
-1. 把 `templates/MEMORY.md.template` 複製為記憶目錄的 `MEMORY.md`，填入你的鐵則
-2. 每識別出一個場景，建 `mem-skill-<場景>.md`（模板：`templates/mem-skill-<scene>.md.template`），並在 MEMORY.md 索引區加一行
-3. 之後每個任務：查索引 → 讀節點 → 執行 → 做完回饋寫回
-4. 檔案超過 ~50 行或 3KB，就往下一層拆（子樹枝），父節點留一行指針
-5. 定期檢視：掃超閾、掃「記憶 vs skill 真源」重複、掃過時值、掃死內容
+1. **Branches branch indefinitely** — depth follows scale, no preset limit
+2. **Parent-child stay on the same lineage** — semantics must connect; a broken link means "the leaf can't be found"
+3. **Breadth first, branch only when unique** — generic entries stay at the upper layer; only truly unique content opens a new branch. Avoid fragmentation = avoid waste
 
-## 設計定案摘要
+## The Experience Feedback Loop
 
-| 議題 | 定案 |
+```
+Task arrives → identify root (scene index)
+   ↓
+Execute → follow branch (framework + mounted skills + workflow)
+   ↓
+No leaf? → Cold start: search the community's solutions first → execute
+   ↓
+Done → write back to the same route (only [decided] + [verified] enter the tree)
+   ↓
+Next similar task → start from the better path → smarter every time
+```
+
+- **Two-tier quality gate**: only [decided] (explicitly stated by the user) and [verified] (executed and validated) experiences enter the tree — unverified assumptions don't
+- **External knowledge internalized**: solutions found online get written back only after surviving real execution — the tree grows on two engines: your own scars + community wisdom
+- **The loop is the metabolism**: skills in active use update themselves — no separate freshness management needed
+
+## Quick Start
+
+1. Copy `templates/MEMORY.md.template` as `MEMORY.md` in your memory directory; fill in your iron rules
+2. For each scene you identify, create `mem-skill-<scene>.md` (template: `templates/mem-skill-<scene>.md.template`), and add one index line to MEMORY.md
+3. Every task after: check index → read node → execute → write feedback back
+4. When a file exceeds ~50 lines / 3KB, split one level down (sub-branch); leave a one-line pointer in the parent
+5. Periodic review: oversized files, memory-vs-skill duplicates, stale values, dead entries
+
+## Design Decisions at a Glance
+
+| Topic | Decision |
 |---|---|
-| 樹葉形態 | 一行條目 或 葉檔案（完整 SOP） |
-| 入樹資格 | 【定案】＋【實證】才記錄，【假設】不記 |
-| 冷啟動 | 先上網找大家的解法，做完寫回樹葉 |
-| 跨樹枝重複 | 不合併，各保語境 |
-| 時效管理 | 不需要——閉環即代謝 |
-| 檢索 | 純樹路由，不用橫向關聯 |
-| 拆分閾值 | 單檔 >~50 行／3KB 再往下拆，層數不設限 |
+| Leaf forms | one-line entry OR leaf file (full SOP) |
+| Entry qualification | only [decided] + [verified]; assumptions stay out |
+| Cold start | search community solutions first, write back after execution |
+| Duplicates across branches | don't merge — each branch keeps its own context |
+| Freshness | none needed — the loop is the metabolism |
+| Retrieval | pure tree routing, no cross-linking |
+| Split threshold | >~50 lines / 3KB → split one level down, unlimited depth |
 
-## 適用環境
+## Compatibility
 
-為 [Hermes Agent](https://hermes-agent.nousresearch.com/docs) 的記憶機制設計（`MEMORY.md` 每回合注入、子檔案按需 `read_file`、skills 目錄）。核心原則場景無關，可移植到任何「索引注入＋按需載入」的記憶系統。
+Designed for [Hermes Agent](https://hermes-agent.nousresearch.com/docs)'s memory mechanism (`MEMORY.md` injected every turn, child files loaded on demand, skills directory). The core principles are scene-agnostic and portable to any "index injection + on-demand loading" memory system — including Claude Code's `CLAUDE.md`, Cursor's rules, `AGENTS.md`-style agent instruction files, and long-term memory in any LLM agent framework.
+
+SKILL.md is the Chinese (zh-TW) executable version proven in a live Hermes environment; the English version is at [SKILL.en.md](SKILL.en.md). Chinese docs: [README.zh-TW.md](README.zh-TW.md).
+
+## Keywords
+
+`agent memory` · `long-term memory` · `persistent memory` · `memory management` · `memory architecture` · `memory tree` · `hierarchical memory` · `memory file too large` · `memory bloat` · `context window` · `context management` · `context engineering` · `token optimization` · `reduce token cost` · `MEMORY.md` · `CLAUDE.md` · `Cursor rules` · `AGENTS.md` · `system prompt` · `AI agent` · `LLM agent` · `coding agent` · `agent skills` · `self-improving agent` · `experience loop` · `feedback loop` · `knowledge base` · `memory organization` · `AI 記憶` · `長期記憶` · `上下文管理` · `記憶檔` · `省 token` · `記憶樹`
 
 ## License
 
