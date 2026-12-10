@@ -7,4 +7,4 @@
 - ⑤ `templates/` for adopters to copy directly + LICENSE
 - ⑥ If git author is unset, set repo-level `git config user.name/email`, then `commit --amend --reset-author`
 - ⑦ After pushing, sync the repo back to the local skill dir (`~/.hermes/skills/<name>/`) — the runtime loads the LOCAL copy, so a GitHub-only update never takes effect (found live 2026-12-11: local was one commit behind). Verify with `diff -rq <local> <clone> --exclude=.git`
-- push fails with "could not read Username ... Device not configured" = gh logged in but git lacks the credential helper → fix once with `gh auth setup-git`
+- push fails with "could not read Username ... Device not configured" = git lacks credentials: if `gh` is installed, `gh auth setup-git` fixes it once; if `gh` is NOT installed (e.g. the WSL box, verified 2026-12-11), use the token inject-and-clean flow instead — set remote URL with token → push → immediately restore clean URL (token via github-auth skill's `gh-env.sh`, documented in mem-env.md 「GitHub 驗證」)
