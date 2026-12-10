@@ -1,6 +1,6 @@
 # 記憶樹（Memory Tree）
 
-**[English](README.md) | 繁體中文**
+English | **繁體中文**（[README.md](README.md) 為英文版）
 
 **場景導向的 AI 記憶架構＋經驗回饋閉環**——讓 AI 助手的長期記憶像一棵樹一樣生長：越用越專業，而不是所有資訊擠在一個 md 檔裡、每次大海撈針。
 
@@ -14,7 +14,7 @@
 
 **記憶樹**的答案：索引與內容分層、經驗按場景歸位、每次任務回饋同一條路線。
 
-實際轉換成果（本機記憶第一次樹化）：`MEMORY.md` **13.6KB → 1.9KB（-86%）**，每回合注入成本大幅下降；拆成 10 個檔案後單檔最大 4.3KB、零條目丟失；從此單檔永不超過 3KB 閾值——**亂（場景歸位）、大（閾值拆分）、耗 token（索引注入）三個問題一次解決**。
+實際轉換成果（本機記憶第一次樹化）：`MEMORY.md` **13.6KB → 1.9KB（-86%）**，每回合注入成本大幅下降；拆成 11 個檔案、零條目丟失，單檔全部低於 3KB 閾值——**亂（場景歸位）、大（閾值拆分）、耗 token（索引注入）三個問題一次解決**。
 
 ## 樹的結構
 
@@ -55,11 +55,12 @@
 
 ## 快速開始
 
-1. 把 `templates/MEMORY.md.template` 複製為記憶目錄的 `MEMORY.md`，填入你的鐵則
-2. 每識別出一個場景，建 `mem-skill-<場景>.md`（模板：`templates/mem-skill-<scene>.md.template`），並在 MEMORY.md 索引區加一行
-3. 之後每個任務：查索引 → 讀節點 → 執行 → 做完回饋寫回
-4. 檔案超過 ~50 行或 3KB，就往下一層拆（子樹枝），父節點留一行指針
-5. 定期檢視：掃超閾、掃「記憶 vs skill 真源」重複、掃過時值、掃死內容
+1. 安裝 skill：把 `SKILL.md`（繁中）或 `SKILL.en.md`（英文）放到你的 agent skills 目錄（Hermes＝`~/.hermes/skills/memory-tree/`；Claude Code／Cursor 等放到對應的 instructions/rules 檔或技能載入位置）——讓 agent 在記憶相關任務時讀到這套規則
+2. 把 `templates/MEMORY.md.template` 複製為記憶目錄的 `MEMORY.md`，填入你的鐵則
+3. 每識別出一個場景，建 `mem-skill-<場景>.md`（模板：`templates/mem-skill-scene.md.template`，檔名中的 `<場景>` 換成實際場景名），並在 MEMORY.md 索引區加一行
+4. 之後每個任務：查索引 → 讀節點 → 執行 → 做完回饋寫回
+5. 檔案超過 ~50 行或 3KB，就往下一層拆（子樹枝），父節點留一行指針
+6. 定期檢視：掃超閾、掃「記憶 vs skill 真源」重複、掃過時值、掃死內容
 
 ## 設計定案摘要
 
@@ -78,10 +79,6 @@
 為 [Hermes Agent](https://hermes-agent.nousresearch.com/docs) 的記憶機制設計（`MEMORY.md` 每回合注入、子檔案按需 `read_file`、skills 目錄）。核心原則場景無關，可移植到任何「索引注入＋按需載入」的記憶系統——Claude Code 的 CLAUDE.md、Cursor 的 rules、各種 agent framework 的長期記憶檔皆適用。
 
 SKILL.md 為繁中版執行檔（Hermes 環境實證），英文版見 [SKILL.en.md](SKILL.en.md)——可依你的 agent 環境自行調整。
-
-## 關鍵字（讓遇到記憶問題的人找得到）
-
-`agent memory` · `long-term memory` · `persistent memory` · `memory management` · `memory architecture` · `memory tree` · `hierarchical memory` · `memory file too large` · `memory bloat` · `context window` · `context management` · `context engineering` · `token optimization` · `reduce token cost` · `MEMORY.md` · `CLAUDE.md` · `Cursor rules` · `AGENTS.md` · `system prompt` · `AI agent` · `LLM agent` · `coding agent` · `agent skills` · `self-improving agent` · `experience loop` · `feedback loop` · `knowledge base` · `AI 記憶` · `長期記憶` · `上下文管理` · `記憶檔管理` · `記憶分類` · `省 token` · `記憶樹` · `AI 助手記憶`
 
 ## License
 

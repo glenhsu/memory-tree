@@ -1,7 +1,7 @@
 ---
 name: memory-tree
 description: 記憶樹：場景導向記憶路由＋經驗回饋閉環（樹根場景→樹枝路線可無限分岔→樹葉執行方案）。
-author: Hermes Agent
+author: glenhsu
 license: MIT
 metadata:
   hermes:
@@ -16,7 +16,7 @@ metadata:
 ## When to Use
 
 - 要優化／拆分／重組記憶檔（MEMORY.md、USER.md）時
-- MEMORY.md 超過 ~60 行（或 ~3.5KB）時，主動提議拆檔
+- MEMORY.md 超過 ~50 行（或 ~3KB）時，主動提議拆檔
 - 新增長期記憶時，用它決定「記在哪一層、哪一檔」
 - 每次任務完成後的經驗回饋歸位（閉環第 3 步）
 
@@ -107,7 +107,7 @@ memories/
 
 樹從來不用橫向關聯（全文搜尋輔助也不需要）——認樹根→順樹枝→摘樹葉單通道；找不到樹葉走冷啟動協議，不另行全文搜尋。
 
-## 操作坑（Hermes 環境實證）
+## 操作坑（Hermes 環境實證——其他平台請換成你自己工具的坑；坑的原則通用：先讀後寫、搬移後驗證零丟失）
 
 - patch 對檔尾追加會黏行——追加後必驗行數
 - write_file 拒覆寫既有檔——先 read_file
