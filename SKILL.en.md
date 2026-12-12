@@ -1,6 +1,6 @@
 ---
 name: memory-tree
-description: Memory Tree — scene-oriented memory routing with an experience feedback loop (scene root → route branches, unlimited depth → execution-plan leaves).
+description: Memory Tree — scene-oriented memory routing with an experience feedback loop (scene root → route branches, unlimited depth → execution-plan leaves). Three-stage evolution: experience → knowledge → wisdom.
 author: glenhsu
 metadata:
   hermes:
@@ -60,6 +60,16 @@ A scene-oriented memory architecture with an experience feedback loop — let an
 2. **Execute → follow branch**: do it per the node's framework + mounted skills + workflow; trust the node, not impressions
 3. **Done → feed back to the same route** (the critical step; skip it and memory stops growing): new lessons / decisions / pitfalls get patched back into that scene's node file. Pitfalls at the skill level go into the matching skill (source-of-truth split: workflow pitfalls → skill; scene strategy → mem node). Write feedback in the same batch as the completion report — never "next time" (you'll forget next turn)
 4. **Branch matures → natural divergence**: too many entries on one branch → split into a sub-branch file (`mem-skill-<scene>-<subtopic>.md`), parent keeps a one-line pointer — that's how unlimited branching grows
+
+## Three-Stage Evolution: Experience → Knowledge → Wisdom (decided 2026-12-12)
+
+The memory tree is built on top of the language model to form the agent's brain: the model is the reasoning cortex (frozen weights), the tree is the memory layer that keeps growing, and the loop is the cognition cycle (verify → distill → retrieve). One tree, two views — the **routing view** goes coarse → fine (root = scene → branch = route → leaf = plan, above); the **evolution view** settles bottom-up, and getting smarter with use rides on this upgrade chain:
+
+1. **Stage 1 · Experience accumulation (leaves)**: every task's [decided] + [verified] entries settle into leaves — feedback-loop step 3, the foundation
+2. **Stage 2 · Knowledge tree (branches)**: when ≥ 3 verified entries accumulate in the same domain → trigger a distillation: condense individual cases into "knowledge" written into the branch layer's frameworks and methodology. Knowledge must carry an **evidence backtrace** (citing the verified entries and dates that support it); it is marked [usable] only after being applied successfully ≥ 1 time, otherwise it stays [candidate]
+3. **Stage 3 · Wisdom tree (roots)**: when multiple knowledge entries converge on the same principle → condense into "wisdom" written into the root layer — cross-scene judgment criteria (when to apply, when not to, how to weigh trade-offs). Stage 3 is deferred until knowledge accumulates to a convergence point
+
+**The lifeline = the write gate**: compounding cuts both ways — bad experience compounds too. Only [decided] + [verified] enter leaves, distillation must trace back to evidence, wisdom must be applied-and-validated. Keep garbage out, and the compounding stays clean.
 
 ## Injection Mechanics and Split Thresholds
 
