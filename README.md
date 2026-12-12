@@ -2,6 +2,8 @@
 
 English | **[简体中文](README.zh-CN.md)** | **[繁體中文](README.zh-TW.md)**
 
+![Memory Tree — a solitary tree ringed by golden light at night](assets/cover.jpg)
+
 **A scene-oriented memory architecture with an experience feedback loop for AI agents** — grow your agent's long-term memory like a tree: it gets smarter with every task, instead of cramming everything into one md file and fishing through it every time.
 
 ## The Problem
@@ -52,6 +54,16 @@ Next similar task → start from the better path → smarter every time
 - **Two-tier quality gate**: only [decided] (explicitly stated by the user) and [verified] (executed and validated) experiences enter the tree — unverified assumptions don't
 - **External knowledge internalized**: solutions found online get written back only after surviving real execution — the tree grows on two engines: your own scars + community wisdom
 - **The loop is the metabolism**: skills in active use update themselves — no separate freshness management needed
+
+## Three-Stage Evolution: Experience → Knowledge → Wisdom
+
+The tree sits on top of the language model to form the agent's brain — model as reasoning cortex (frozen weights), tree as the growing memory layer, feedback loop as the cognition cycle. Routing goes coarse → fine; evolution settles bottom-up:
+
+1. **Experience** accumulates in leaves — every task's decided + verified entries
+2. **Knowledge** distills into branches — ≥ 3 same-domain verified entries trigger induction, with evidence backtrace; [usable] only after one successful application
+3. **Wisdom** condenses into roots — cross-scene judgment principles (stage 3 reserved)
+
+The lifeline is the write gate: bad experience compounds too — only verified facts enter, distillation traces back to evidence, wisdom earns its place through application.
 
 ## Quick Start
 
