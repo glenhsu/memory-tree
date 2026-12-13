@@ -13,10 +13,13 @@ The common pattern for agent memory is one big file (e.g. `MEMORY.md`) injected 
 - It fills up fast, eating your token budget
 - Everything is mixed together — finding anything is needle-in-a-haystack
 - Experience has nowhere to settle — it evaporates after each task, and you start from zero forever
+- Self-growing agents write back after every task — a flat file is a slow-motion pileup: an invisible context bomb, with drifting answer quality
 
 **Memory Tree** answers with: layered index vs. content, experiences filed by scene, and every task feeding lessons back to its own route.
 
-Measured result from the first real migration (our own memory): `MEMORY.md` **13.6KB → 1.9KB (-86%)** per-turn injection cost; split into 11 files, zero entries lost, every file under the 3KB threshold — **chaos (scene filing), growth (threshold splitting), token cost (index injection), all solved at once**.
+**Measured result from the first real migration (our own memory): `MEMORY.md` **13.6KB → 1.9KB (-86%)** per-turn injection cost; split into 11 files, zero entries lost, every file under the 3KB threshold — **chaos (scene filing), growth (threshold splitting), token cost (index injection), all solved at once**.
+
+Second measured migration (Hermes, a self-growing agent): its learning loop kept producing memory, and the flat root had become an invisible context bomb. After tree-ification the root dropped **6,171B → 3,040B (-51%)** while the node count grew to 17 `mem-*` files — **growth moved out to the branches; the root got slimmer and cleaner**. Growth = growing branches, not stuffing the same trunk thicker — and the pain point turns into a huge advantage: every task feeds lessons back into its own route, so the tree compounds. The more you use it, the smarter it gets.
 
 ## Tree Structure
 

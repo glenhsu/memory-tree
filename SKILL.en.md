@@ -1,6 +1,6 @@
 ---
 name: memory-tree
-description: Memory Tree — scene-oriented memory routing with an experience feedback loop (scene root → route branches, unlimited depth → execution-plan leaves). Three-stage evolution: experience → knowledge → wisdom.
+description: Memory Tree — scene-oriented memory routing with an experience feedback loop (scene root → route branches, unlimited depth → execution-plan leaves). Three-stage evolution: experience → knowledge → wisdom. Growth means new branches, not a thicker trunk — taming memory blowup in self-growing agents, turning it into a huge advantage: the more you use it, the smarter it gets.
 author: glenhsu
 metadata:
   hermes:
