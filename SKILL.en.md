@@ -61,6 +61,12 @@ A scene-oriented memory architecture with an experience feedback loop — let an
 3. **Done → feed back to the same route** (the critical step; skip it and memory stops growing): new lessons / decisions / pitfalls get patched back into that scene's node file. Pitfalls at the skill level go into the matching skill (source-of-truth split: workflow pitfalls → skill; scene strategy → mem node). Write feedback in the same batch as the completion report — never "next time" (you'll forget next turn)
 4. **Branch matures → natural divergence**: too many entries on one branch → split into a sub-branch file (`mem-skill-<scene>-<subtopic>.md`), parent keeps a one-line pointer — that's how unlimited branching grows
 
+## SOP-ize Everything (user decision, 2026-12-13)
+
+- **Turn every action into a process, a norm, an SOP as far as possible** — induced from actual experience: the second time you do something, there should already be an SOP to follow; improvisation is allowed once, and once it works it settles into steps immediately
+- The raw material for induction is **the actual execution record** (commands, parameters, pitfalls, verification methods) — not after-the-fact imagination; file it into the matching skill or node — an SOP without a home is a debt
+- Two sides of one coin with the feedback loop: the loop **writes lessons back**, SOP-ization **promotes** them into a shape anyone can follow next time
+
 ## Three-Stage Evolution: Experience → Knowledge → Wisdom (decided 2026-12-12)
 
 The memory tree is built on top of the language model to form the agent's brain: the model is the reasoning cortex (frozen weights), the tree is the memory layer that keeps growing, and the loop is the cognition cycle (verify → distill → retrieve). One tree, two views — the **routing view** goes coarse → fine (root = scene → branch = route → leaf = plan, above); the **evolution view** settles bottom-up, and getting smarter with use rides on this upgrade chain:
