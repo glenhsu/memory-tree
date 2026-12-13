@@ -80,7 +80,7 @@ Measured on our own tree (second architecture revision, 2026-12): root `MEMORY.m
 
 The skill tree completes the fit: skills are the executable layer, the memory tree is the index/knowledge layer, and Hermes grows both — experience auto-settles into scene nodes, reusable flows crystallize into skills, and both obey the same shape rules (one-way reading, split thresholds, write gates). Division of labor in one line: **Hermes is the crew that grows; the tree is the building code that keeps it from fattening.** Agents without a built-in loop (e.g. Codex CLI) can bolt this tree on as the renovation crew — same rules, same shape.
 
-Two residual risks, handled honestly: index-line drift (fixed by reviewing the index line while writing — inspection cost folds into every write) and stale decisions (mark `SUPERSEDED`, keep the original line — when it was wrong is often as informative as what is right now).
+Two residual risks, handled honestly: index-line drift (fixed by reviewing the index line while writing — inspection cost folds into every write) and stale decisions (a superseded decision is replaced by its revision, the lesson stays in the live rule as a negative clause, and the original line is removed — the tree stores routes, not history; history lives in version control and backup files).
 
 ## Quick Start
 
