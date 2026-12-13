@@ -73,7 +73,7 @@ Hermes Agent already runs a learning loop: after a complex task it grows skills 
 2. **Threshold splitting is garbage collection** — no file ever exceeds ~50 lines / 3KB; it splits one level down with a one-line pointer in the parent.
 3. **The write gate is the quality filter** — only [decided] + [verified] entries enter; most memory "bombs" are made of noise, not volume.
 
-Measured on our own tree (second architecture revision, 2026-12): root `MEMORY.md` **6.2KB → 3.0KB (-51%)** while node files grew **0 → 17** — the tree grew a full circle and the root lost half its weight. The growth curve is "add branches, keep the root flat."
+Measured on our own tree (second architecture revision, 2026-12): root `MEMORY.md` **6.2KB → 3.0KB (-51%)** while node files grew **0 → 17** — the tree grew a full circle and the root lost half its weight. The growth curve is "add branches, keep the root flat." And the root has its own valve: when it grows heavy again, it splits into sub-roots by the same rule (one-line pointer left behind) — the slimming cycle repeats recursively, so flat-at-the-root holds at any scale.
 
 The skill tree completes the fit: skills are the executable layer, the memory tree is the index/knowledge layer, and Hermes grows both — experience auto-settles into scene nodes, reusable flows crystallize into skills, and both obey the same shape rules (one-way reading, split thresholds, write gates). Division of labor in one line: **Hermes is the crew that grows; the tree is the building code that keeps it from fattening.** Agents without a built-in loop (e.g. Codex CLI) can bolt this tree on as the renovation crew — same rules, same shape.
 
