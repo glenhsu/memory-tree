@@ -65,6 +65,20 @@ The tree sits on top of the language model to form the agent's brain — model a
 
 The lifeline is the write gate: bad experience compounds too — only verified facts enter, distillation traces back to evidence, wisdom earns its place through application.
 
+## Why It Fits Hermes Agent — Memory Tree × Skill Tree
+
+Hermes Agent already runs a learning loop: after a complex task it grows skills by itself, updates those skills in place when reality disagrees, and feeds every task's lessons back into memory. Memory Tree is the shape layer that keeps this loop from fattening:
+
+1. **Routing beats hoarding** — the root index stays one screen; growth means adding a branch, not thickening the same file. Every session injects O(1), not O(n).
+2. **Threshold splitting is garbage collection** — no file ever exceeds ~50 lines / 3KB; it splits one level down with a one-line pointer in the parent.
+3. **The write gate is the quality filter** — only [decided] + [verified] entries enter; most memory "bombs" are made of noise, not volume.
+
+Measured on our own tree (second architecture revision, 2026-12): root `MEMORY.md` **6.2KB → 3.0KB (-51%)** while node files grew **0 → 17** — the tree grew a full circle and the root lost half its weight. The growth curve is "add branches, keep the root flat."
+
+The skill tree completes the fit: skills are the executable layer, the memory tree is the index/knowledge layer, and Hermes grows both — experience auto-settles into scene nodes, reusable flows crystallize into skills, and both obey the same shape rules (one-way reading, split thresholds, write gates). Division of labor in one line: **Hermes is the crew that grows; the tree is the building code that keeps it from fattening.** Agents without a built-in loop (e.g. Codex CLI) can bolt this tree on as the renovation crew — same rules, same shape.
+
+Two residual risks, handled honestly: index-line drift (fixed by reviewing the index line while writing — inspection cost folds into every write) and stale decisions (mark `SUPERSEDED`, keep the original line — when it was wrong is often as informative as what is right now).
+
 ## Quick Start
 
 1. Install the skill: put `SKILL.md` (Chinese) or `SKILL.en.md` (English) into your agent's skills directory (Hermes = `~/.hermes/skills/memory-tree/`; Claude Code / Cursor users → the matching instructions/rules file or skill loader) so the agent reads these rules on memory-related tasks
