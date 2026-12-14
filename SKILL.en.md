@@ -16,7 +16,7 @@ A scene-oriented memory architecture with an experience feedback loop — let an
 ## When to Use
 
 - Reorganizing / splitting / restructuring memory files (MEMORY.md, USER.md)
-- When MEMORY.md exceeds ~50 lines (or ~3KB), proactively propose a split
+- When MEMORY.md exceeds ~50 lines (or ~5KB), proactively propose a split
 - When adding long-term memory: decide which layer and file it belongs to
 - After every task: experience feedback filing (step 3 of the loop)
 - **Load references only right before executing memory-write operations** (`references/ops-pitfalls.md` — platform-specific pitfalls, saves tokens every turn; `references/publish-checklist.md` when publishing)
@@ -84,15 +84,27 @@ The memory tree is built on top of the language model to form the agent's brain:
 - Child files are not injected; **read on demand** (one-time cost)
 - USER.md is injected every turn too — same rules apply
 - **Every file has dual identity**: it is indexed content to its parent, and an index to its children
-- **Split threshold: one file >~50 lines or >3KB → split one level down** — branching depth is unlimited
+- **Split threshold: one file >~50 lines or ~5KB → split one level down** — branching depth is unlimited
 - Child files live flat in the memory directory (avoid deep folders): scene tree = `mem-skill-<scene>.md`, sub-branch = `mem-skill-<scene>-<subtopic>.md`, deeper forks continue the segment naming
 - **Resource layer (cross-scene shared)**: service credentials / engine settings / GUI operations — not scenes; data shared across scenes, named `mem-<topic>.md`
 
-## Per-File Structure (three sections)
+## Per-File Structure (three sections) + Rule Layering (user decision, 2026-12-15)
 
-1. **Iron rules** (1-3 lines, be frugal): highest-priority never-violate rules + **high-risk irreversible operations** (deletion, payments, send-type actions) — low-frequency but dangerous entries placed here automatically gain every-turn visibility
-2. **Index section** (if split): one line per child file, "`filename` | one-sentence description"
-3. **Content section**: topic entries, one per line, each carrying a source-of-truth pointer (skill file / README / config path)
+**Mount each rule at the highest scope where it applies — this keeps the root lean and guarantees path completeness:**
+
+1. **Iron rules / rule section** (1-3 lines, be frugal): highest-priority never-violate rules + high-risk irreversible operations (deletion, payments, send-type actions).
+   - Root = **cross-scene rules** (auto-injected every turn; only rules that apply to every scene)
+   - Branch = **scene rules** (always read when the scene is opened; only rules that apply to the whole scene)
+   - Leaf = **leaf-level rules** (always read at execution; only rules specific to this leaf)
+   - Wrong layer = architecture bug: a global rule in a branch → promote to root; a single-scene rule in the root → demote to a branch; a scene-wide rule in a leaf → promote to the branch
+2. **Index section** (if split): one line per child file, "`filename` | one-sentence description"; **use a `filename.md` pointer only for files that exist** — planned splits are written as "reserved name X, not created" without a .md suffix
+3. **Content section**: topic entries, one per line, each carrying a source-of-truth pointer (skill file / README / config path); leaf entry format = **cue (when it triggers) / lesson (the rule) / source pointer** (required) + evidence / confidence (optional, strengthened in the evolution phase)
+
+**Path-completeness invariant**: arriving at any leaf, the rules in hand = root (always present) + branch (read while routing) + leaf (read at execution) = everything needed to execute that leaf — no duplication, no gaps. Rule files (e.g., a channel persona) are indexed under the root's "rule files" section and loaded when the scene needs them.
+
+**Tool-enforced validation**: after any change run `python3 scripts/check_memory_tree.py [dir]` (broken links / orphans / structure / naming / thresholds / cross-file duplicates; exit 1 blocks delivery).
+
+**Evolution deferred (user decision, 2026-12-15)**: A/B contrast probing (borrowed from Harness²' Propose–Probe–Compose) and mandatory evidence/confidence fields — revisit after normalization is solid.
 
 ## Write-Decision Tree (where new memory goes)
 

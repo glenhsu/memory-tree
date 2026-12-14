@@ -73,7 +73,7 @@ The lifeline is the write gate: bad experience compounds too — only verified f
 Hermes Agent already runs a learning loop: after a complex task it grows skills by itself, updates those skills in place when reality disagrees, and feeds every task's lessons back into memory. Memory Tree is the shape layer that keeps this loop from fattening:
 
 1. **Routing beats hoarding** — the root index stays one screen; growth means adding a branch, not thickening the same file. Every session injects O(1), not O(n).
-2. **Threshold splitting is garbage collection** — no file ever exceeds ~50 lines / 3KB; it splits one level down with a one-line pointer in the parent.
+2. **Threshold splitting is garbage collection** — no file ever exceeds ~50 lines / ~5KB; it splits one level down with a one-line pointer in the parent.
 3. **The write gate is the quality filter** — only [decided] + [verified] entries enter; most memory "bombs" are made of noise, not volume.
 
 Measured on our own tree (second architecture revision, 2026-12): root `MEMORY.md` **6.2KB → 3.0KB (-51%)** while node files grew **0 → 17** — the tree grew a full circle and the root lost half its weight. The growth curve is "add branches, keep the root flat." And the root has its own valve: when it grows heavy again, it splits into sub-roots by the same rule (one-line pointer left behind) — the slimming cycle repeats recursively, so flat-at-the-root holds at any scale.
@@ -88,7 +88,8 @@ Two residual risks, handled honestly: index-line drift (fixed by reviewing the i
 2. Copy `templates/MEMORY.md.template` as `MEMORY.md` in your memory directory; fill in your iron rules
 3. For each scene you identify, create `mem-skill-<scene>.md` (template: `templates/mem-skill-scene.md.template` — replace the placeholder with your actual scene name), and add one index line to MEMORY.md
 4. Every task after: check index → read node → execute → write feedback back
-5. When a file exceeds ~50 lines / 3KB, split one level down (sub-branch); leave a one-line pointer in the parent
+5. When a file exceeds ~50 lines / ~5KB, split one level down (sub-branch); leave a one-line pointer in the parent
+6. See `examples/` — a real, de-identified 19-file tree; validate any tree with `python3 scripts/check_memory_tree.py <dir>`
 6. Periodic review: oversized files, memory-vs-skill duplicates, stale values, dead entries
 
 ## Design Decisions at a Glance
@@ -103,7 +104,8 @@ Two residual risks, handled honestly: index-line drift (fixed by reviewing the i
 | Retrieval | pure tree routing, no cross-linking |
 | Path reading | one-way, each layer read exactly once on the way down — no re-reading |
 | Naming | dual prefixes: sub-branch `mem-skill-<scene>-<subtopic>.md`, leaf `mem-leaf-<scene>-<leaf>.md` — filenames self-declare their role |
-| Split threshold | >~50 lines / 3KB → split one level down, unlimited depth |
+| Rule layering | mount each rule at the highest scope where it applies — root = cross-scene, branch = scene, leaf = leaf-specific; wrong layer = architecture bug |
+| Split threshold | >~50 lines / ~5KB → split one level down, unlimited depth |
 
 ## Compatibility
 
