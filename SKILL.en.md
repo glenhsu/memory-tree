@@ -102,6 +102,8 @@ The memory tree is built on top of the language model to form the agent's brain:
 
 **Path-completeness invariant**: arriving at any leaf, the rules in hand = root (always present) + branch (read while routing) + leaf (read at execution) = everything needed to execute that leaf — no duplication, no gaps. Rule files (e.g., a channel persona) are indexed under the root's "rule files" section and loaded when the scene needs them.
 
+**Pure-routing-node clause (root-cause fix for the 2026-12-15 cross-validation misjudgments)**: a parent whose content is fully delegated to children may omit the content section — iron rules + index alone are compliant; the index section is required only for files that have child files. **Quote this spec verbatim in audit/ledger prompts** — a reviewer judging the spec from memory will misjudge (measured: a cross-validator flagged 6 files "missing index/content sections", all invalid). Resource-layer sub-files are named `mem-<topic>-<subtopic>.md` and exempted by the validator alongside their parent.
+
 **Tool-enforced validation**: after any change run `python3 scripts/check_memory_tree.py [dir]` (broken links / orphans / structure / naming / thresholds / cross-file duplicates; exit 1 blocks delivery).
 
 **Evolution deferred (user decision, 2026-12-15)**: A/B contrast probing (borrowed from Harness²' Propose–Probe–Compose) and mandatory evidence/confidence fields — revisit after normalization is solid.

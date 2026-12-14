@@ -73,15 +73,29 @@ def main():
         if "鐵則" not in texts[f]:
             fails.append(f"D 結構：{f} 缺「鐵則」段（三段式第一段）")
 
-    # E. 命名規範：場景索引段的樹枝必為 mem-skill-*；守則檔/資源層 mem-<主題> 合法豁免
+    # E. 命名規範：場景索引段的樹枝必為 mem-skill-*；守則檔/資源層及家族子檔豁免
+    #    家族子檔＝mem-<主題>-<子題>.md（2026-12-15 WSL 樹實戰回饋：資源層拆檔隨父豁免）
     root_text = texts.get("MEMORY.md", "")
     res_files = section_refs(root_text, "資源層")
     rule_files = section_refs(root_text, "守則檔")
     scene_refs = set(mem_ref.findall(root_text)) - res_files - rule_files
+    family = set(res_files) | set(rule_files)
+    changed = True
+    while changed:
+        changed = False
+        for parent in list(family):
+            pt = texts.get(parent)
+            if not pt:
+                continue
+            stem = parent[:-3]  # 去 .md
+            for ref in set(mem_ref.findall(pt)):
+                if ref in files and ref not in family and ref.startswith(stem + "-"):
+                    family.add(ref)
+                    changed = True
     for f in files:
         if f in ("MEMORY.md", "USER.md") or f.startswith("mem-leaf-"):
             continue
-        if f.startswith("mem-skill-") or f in res_files or f in rule_files:
+        if f.startswith("mem-skill-") or f in res_files or f in rule_files or f in family:
             continue
         if f in scene_refs:
             fails.append(f"E 命名：{f} 是場景樹枝應為 mem-skill-<場景>.md")
