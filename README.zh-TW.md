@@ -89,7 +89,7 @@ Hermes Agent 本身就帶學習閉環：複雜任務做完會自己長 skill、�
 3. 每識別出一個場景，建 `mem-skill-<場景>.md`（模板：`templates/mem-skill-scene.md.template`，檔名中的 `<場景>` 換成實際場景名），並在 MEMORY.md 索引區加一行
 4. 之後每個任務：查索引 → 讀節點 → 執行 → 做完回饋寫回
 5. 檔案超過 ~50 行或 ~5KB，就往下一層拆（子樹枝），父節點留一行指針
-6. 看 `examples/`——一棵真實運作、已去辨識化的 19 檔樹；任何樹都能驗：`python3 scripts/check_memory_tree.py <目錄>`
+6. 看 `examples/`——一棵真實運作、已去辨識化的 28 檔樹；任何樹都能驗：`python3 scripts/check_memory_tree.py <目錄>`
 6. 定期檢視：掃超閾、掃「記憶 vs skill 真源」重複、掃過時值、掃死內容
 
 ## 設計定案摘要

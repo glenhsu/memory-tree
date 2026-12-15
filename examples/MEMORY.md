@@ -19,14 +19,14 @@
 - 對話淬煉的通用觀點/原則 → 當場寫 `mem-leaf-ideas.md`（想法金庫；專屬樹枝素材歸各樹枝）
 
 **守則檔**（掛載級守則真源——每次相關工作必套用，精簡鐵則級）：
-- `mem-channel-persona.md`｜頻道人格（<頻道暱稱>句式/禁令/內容線/投資風格）——逐字稿/分析文/回覆措辭必套用
+- `mem-channel-persona.md`｜頻道人格路由節點（基本設定／寫作禁令兩子檔）——寫稿時兩子檔並讀
 
 **資源層**（跨場景共享）：
 - `mem-chrome-cdp.md`｜瀏覽器自動化（9222、Ch:/Cl:/Ge: 登入態、SSO 坑、context stale）
 - `mem-services.md`｜服務對接與憑證（TickTick/LINE/YouTube/Muse；憑證值勿印）
-- `mem-ai-collab.md`｜跨場景工作流（觸發詞、查證分離、agy 派工、對等討論）
-- `mem-terminal-ops.md`｜執行基建（terminal 背景鐵則、SOP 足跡層、n8n）
-- `mem-tts-pronunciation.md`｜破音字讀音定案（用戶口音定案永久保留、必掃字倒/重/得）
+- `mem-ai-collab.md`｜跨場景工作流路由節點（派工／對等討論兩子檔；查證分離鐵則在此）
+- `mem-terminal-ops.md`｜執行基建路由節點（背景鐵則／n8n／Splash／CodeX 三子檔）
+- `mem-tts-pronunciation.md`｜破音字路由節點（讀音定案＋必掃字→reading 轉檔前必讀；字典治理→dictionary）
 - `mem-engines.md`｜本地 LLM 引擎（Splash 8001 唯一主力、oMLX 備援、語音助理）
 - `mem-vision.md`｜視覺與 GUI（vision 優先序、PIC.json、易經挑圖、cliclick/GUI 操作）
 

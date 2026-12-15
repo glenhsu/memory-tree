@@ -89,7 +89,7 @@ Two residual risks, handled honestly: index-line drift (fixed by reviewing the i
 3. For each scene you identify, create `mem-skill-<scene>.md` (template: `templates/mem-skill-scene.md.template` — replace the placeholder with your actual scene name), and add one index line to MEMORY.md
 4. Every task after: check index → read node → execute → write feedback back
 5. When a file exceeds ~50 lines / ~5KB, split one level down (sub-branch); leave a one-line pointer in the parent
-6. See `examples/` — a real, de-identified 19-file tree; validate any tree with `python3 scripts/check_memory_tree.py <dir>`
+6. See `examples/` — a real, de-identified 28-file tree; validate any tree with `python3 scripts/check_memory_tree.py <dir>`
 6. Periodic review: oversized files, memory-vs-skill duplicates, stale values, dead entries
 
 ## Design Decisions at a Glance
