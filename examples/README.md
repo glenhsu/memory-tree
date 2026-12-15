@@ -1,9 +1,12 @@
-# examples/ — 一棵真實運作中、已去辨識化的記憶樹
-A real, working memory tree, de-identified.
+# examples/ — 真實樹的三個代表檔（已去辨識化）
+Three representative files from a real, working memory tree (28 files, de-identified).
 
-- 28 個檔案＝實際運作的樹（2026-12-15 A/B 優化後）：樹根 `MEMORY.md`（鐵則＋場景索引＋守則檔＋資源層）、場景樹枝 `mem-skill-*`、樹葉 `mem-leaf-*`、資源層 `mem-*`、守則檔 `mem-channel-persona.md`
-- **路由節點模式**：高頻檔拆成「純路由節點（鐵則＋索引區）＋子檔（`mem-<主題>-<子題>.md`）」——查詢只讀需要的子檔（實測查詢成本 -20%～-55%）
-- `< >` 括起的佔位符＝去辨識化替換（頻道名／帳號／ID／路徑／憑證）——結構與規則形狀是原樣，可直接對照抄
-- 驗證這棵樹：`python3 scripts/check_memory_tree.py examples/` → PASS
+**刻意只放三個**——範例用途是展示形狀，不是全量鏡像；同步政策＝只維護這三個代表檔，樹的其他內容以 skill 文字為準。
 
-A real 28-file tree (post A/B optimization): root (iron rules + scene index + rule files + resources), scene branches, leaves, resources, a persona rule file, and route-node families splitting hot files into "pure routing node + sub-files" (query cost -20%~-55% measured). `<placeholders>` mark de-identified values — structure and rule shapes are verbatim.
+- `MEMORY.md`｜**樹根**：跨場景鐵則＋場景索引＋守則檔段＋資源層索引——每回合注入的全部
+- `mem-channel-persona.md`｜**守則檔・純路由節點**：鐵則＋索引區（索引指向 core/script 兩個子檔）——高頻檔拆分後的形狀
+- `mem-skill-video.md`｜**場景樹枝**：場景守則＋流程＋坑＋葉指針——認出場景時讀的節點
+
+`< >` 佔位符＝去辨識化替換（頻道名／帳號／ID／路徑／憑證）；結構與規則形狀是原樣。
+
+Three shapes an adopter creates first: the root (iron rules + indexes), a rule-file route node (iron rules + index pointing at sub-files), and a scene branch. `<placeholders>` mark de-identified values. This is an illustrative sample, not a runnable tree — validate your own tree with `python3 scripts/check_memory_tree.py <your-memories-dir>`.
