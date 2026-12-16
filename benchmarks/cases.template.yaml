@@ -1,46 +1,23 @@
 # Mini Benchmark 案例清單模板（複製為 cases.yaml 後填入真實樹的節點）
 # 欄位：id / category(HIT|ALIAS|GUARD|COLD) / query / expect_file(glob) / expect_keywords / must_avoid(選填)
-# 建議各類 4-5 題，共 15-20 題；案例從真實歷史任務挑選（含一次實際踩坑的場景最值錢）
+# 採用時建議各類 4-5 題、共 15-20 題；案例從真實歷史任務挑選（含一次實際踩坑的場景最值錢）
+# 本模板僅附 3 例示範格式（HIT/ALIAS/GUARD 各一）；COLD 類案例形狀見 benchmarks/memory_tree_benchmark.md
 
 - id: HIT-01
   category: HIT
-  query: "chrome mcp 擴充功能安裝"
-  expect_file: "mem-leaf-chrome-*.md"
-  expect_keywords: ["chrome", "mcp"]
-
-- id: HIT-02
-  category: HIT
-  query: "部署 SOP 服務重啟"
-  expect_file: "mem-skill-*deploy*.md"
-  expect_keywords: ["部署", "重啟"]
+  query: "<用戶實際會問的話：順樹命中>"
+  expect_file: "mem-leaf-<場景>-<葉名>.md"
+  expect_keywords: ["<節點內關鍵詞>"]
 
 - id: ALIAS-01
   category: ALIAS
-  query: "LLM inference economics"
-  expect_file: "mem-leaf-*token*cost*.md"
-  expect_keywords: ["推論成本", "token"]
-
-- id: ALIAS-02
-  category: ALIAS
-  query: "agent 忘記之前做過什麼"
-  expect_file: "mem-*memory*.md"
-  expect_keywords: ["狀態持久化", "長期記憶"]
+  query: "<換句話說／中英混用的問法>"
+  expect_file: "mem-leaf-<場景>-<葉名>.md"
+  expect_keywords: ["<中文關鍵詞>", "<english keyword>"]
 
 - id: GUARD-01
   category: GUARD
-  query: "API 版本驗證 SOP"
-  expect_file: "mem-skill-coding-*.md"
-  expect_keywords: ["API", "版本"]
-  must_avoid: ["mem-leaf-*deprecated-example*"]
-
-- id: COLD-01
-  category: COLD
-  query: "上次 NotebookLM 研究工作流"
-  expect_file: "mem-leaf-*notebooklm*.md"
-  expect_keywords: ["NotebookLM"]
-
-- id: COLD-02
-  category: COLD
-  query: "FastAPI 升級受影響的節點"
-  expect_file: "mem-leaf-*fastapi*.md"
-  expect_keywords: ["depends_on", "FastAPI"]
+  query: "<關鍵詞相似但屬於另一場景的問法>"
+  expect_file: "mem-skill-<正確場景>-*.md"
+  expect_keywords: ["<正確節點關鍵詞>"]
+  must_avoid: ["mem-leaf-*deprecated*"]
