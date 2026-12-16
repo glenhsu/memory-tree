@@ -9,9 +9,12 @@
   D. 結構規範：每個 mem-* 檔含「鐵則」標記（三段式第一段）
   E. 命名規範：樹枝 mem-skill-*、樹葉 mem-leaf-*、資源層 mem-*（存量舊名僅 mem-video 允許暫緩）
   F. 拆分閾值：>50 行或 >3.2KB 警告
+  G. 陳舊度（2026-12-16）：檔頭 last_verified 超過 90 天 → WARN stale（缺標記不警告，漸進採用）
+  I. 跨枝相似度（2026-12-16）：不同場景枝關鍵詞高度重疊 → HINT 評估抽共用 skill（純提示不擋）
 
 exit 0＝全過；exit 1＝有 FAIL。
 """
+import datetime
 import os
 import re
 import sys
@@ -108,6 +111,56 @@ def main():
         size = os.path.getsize(os.path.join(MEMDIR, f))
         if lines > 50 or size > 5000:
             warns.append(f"F 閾值：{f} {lines} 行/{size}B（>50 行或 ~5KB 應拆）")
+
+    # G. 陳舊度：last_verified 超過 90 天 → WARN（只提示不擋；未標記＝漸進採用不警告）
+    today = datetime.date.today()
+    for f, t in texts.items():
+        if f in ("MEMORY.md", "USER.md"):
+            continue
+        m = re.search(r"last_verified:\s*(\d{4}-\d{2}-\d{2})", t[:1500])
+        if m:
+            try:
+                d = datetime.date.fromisoformat(m.group(1))
+                if (today - d).days > 90:
+                    warns.append(f"G 陳舊：{f} last_verified {d}（>90 天）——重新驗證後更新標記，或確認已過時修訂")
+            except ValueError:
+                warns.append(f"G 陳舊：{f} last_verified 格式非 YYYY-MM-DD")
+
+    # I. 跨枝相似度：不同場景的枝/葉關鍵詞高度重疊 → HINT 評估抽共用 skill（提示不擋）
+    STOP = {"mem", "skill", "skills", "leaf", "read", "file", "files", "md", "txt", "json",
+            "py", "git", "github", "http", "https", "com", "www", "the", "and", "json", "yaml",
+            "todo", "done", "patch", "copy", "bak", "cache", "hermes", "qwen", "desktop",
+            "agents", "override", "template", "templates", "sop"}
+    def terms(text):
+        toks = set()
+        for w in re.findall(r"[A-Za-z0-9_]{3,}", text):
+            if w.lower() not in STOP and not re.fullmatch(r"\d+", w):
+                toks.add(w.lower())
+        for seg in re.findall(r"[\u4e00-\u9fff]{2,}", text):
+            toks.update(seg[i:i + 2] for i in range(len(seg) - 1))
+        return toks
+
+    def scene_of(name):
+        stem = name[:-3] if name.endswith(".md") else name
+        rest = stem[len("mem-skill-"):] if stem.startswith("mem-skill-") else \
+               stem[len("mem-leaf-"):] if stem.startswith("mem-leaf-") else None
+        return rest.split("-")[0] if rest else None
+
+    scenes = {}
+    for f in files:
+        s = scene_of(f)
+        if s and f in texts:
+            scenes.setdefault(s, []).append(f)
+    names = sorted(scenes)
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            a, b = names[i], names[j]
+            ta = set().union(*(terms(texts[f]) for f in scenes[a]))
+            tb = set().union(*(terms(texts[f]) for f in scenes[b]))
+            shared = ta & tb
+            if len(shared) >= 10 and len(shared) / min(len(ta), len(tb), 1) > 0.35:
+                top = sorted(shared)[:6]
+                warns.append(f"I 跨枝相似：「{a}」←→「{b}」共享詞 {len(shared)} 個（{','.join(top)}…）——評估是否抽共用 skill／枝知識升階")
 
     # H. 不重複不變式：≥16 字的相同行跨檔出現（守則應只活在一個層級）
     seen = {}
