@@ -104,6 +104,7 @@ Hermes Agent 本身就帶學習閉環：複雜任務做完會自己長 skill、�
 | 跨樹枝重複 | 不合併，各保語境 |
 | 時效管理 | 閉環即代謝＋節點檔頭元資料（`last_verified`＋可選 `freshness_days`／`depends_on` 反查；>門檻 WARN；2026-12-16） |
 | 節點退場 | `[DEPRECATED: 原因 -> 替代/日期]` 標記即退出路由與 grep 檢索（留歷史不參與；checker 30 天提示可清理；2026-12-17） |
+| 三層架構 | 經驗（`experiences/EXP-*` 樹外紀錄，成敗都記不進路由）→ 知識（SOP 掛 `maturity`＋`experience_refs`，≥3 筆不同任務 SUCCESS＋人工確認升 VERIFIED_SOP）→ 智慧（`wisdom/WIS-*` 跨枝卡：4 欄位＋雙鍵索引；I 提示/depends_on 只進候選池；2 次跨域成功＋1 次邊界檢查才 VALIDATED；來源退場→卡重檢；Benchmark 成績不算升遷證據；2026-12-17） |
 | 檢索 | 純樹路由為主幹＋路由未命中本地 grep 兜底（2026-12-16）——搜正文＋檔頭 `keywords`/`aliases`（同義別名墊語意落差），不用橫向關聯／向量 |
 | 路徑讀取 | 單向、每層只讀一次，不回頭重讀 |
 | 命名規格 | 雙前綴：子樹枝 `mem-skill-<場景>-<子題>.md`、樹葉 `mem-leaf-<場景>-<葉名>.md`——檔名自報角色 |

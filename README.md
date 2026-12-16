@@ -104,6 +104,7 @@ Two residual risks, handled honestly: index-line drift (fixed by reviewing the i
 | Duplicates across branches | don't merge — each branch keeps its own context |
 | Freshness | loop-as-metabolism + node header metadata (`last_verified` + optional `freshness_days` / `depends_on` reverse lookup; > threshold → WARN; 2026-12-16) |
 | Node retirement | `[DEPRECATED: reason -> replacement/date]` tags exit routing and grep retrieval (history kept, no participation; checker hints prune after 30 days; 2026-12-17) |
+| Three-layer architecture | experience (`experiences/EXP-*` sidecar records, both outcomes, outside routing) → knowledge (SOPs with `maturity` + `experience_refs`, ≥3 independent successes + manual confirm to VERIFIED_SOP) → wisdom (`wisdom/WIS-*` cross-branch cards, 4 fields, dual-key index; I hints/depends_on feed a candidate pool only; 2 cross-domain successes + 1 boundary check to VALIDATED; source retirement forces card re-review; benchmark scores never count as promotion evidence; 2026-12-17) |
 | Retrieval | pure tree routing as the main path + local grep fallback when routing misses (2026-12-16) — searches body plus header `keywords`/`aliases` (synonym bridge for semantic gaps); no cross-linking / vectors |
 | Path reading | one-way, each layer read exactly once on the way down — no re-reading |
 | Naming | dual prefixes: sub-branch `mem-skill-<scene>-<subtopic>.md`, leaf `mem-leaf-<scene>-<leaf>.md` — filenames self-declare their role |

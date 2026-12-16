@@ -104,6 +104,7 @@ Hermes Agent 本身就带学习闭环：复杂任务做完会自己长 skill、�
 | 跨树枝重复 | 不合并——各枝保留自己的上下文 |
 | 新鲜度 | 闭环即代谢＋节点档头元数据（`last_verified`＋可选 `freshness_days`／`depends_on` 反查；>门槛 WARN；2026-12-16） |
 | 节点退场 | `[DEPRECATED: 原因 -> 替代/日期]` 标记即退出路由与 grep 检索（留历史不参与；checker 30 天提示可清理；2026-12-17） |
+| 三层架构 | 经验（`experiences/EXP-*` 树外记录，成败都记不进路由）→ 知识（SOP 挂 `maturity`＋`experience_refs`，≥3 笔不同任务 SUCCESS＋人工确认升 VERIFIED_SOP）→ 智慧（`wisdom/WIS-*` 跨枝卡：4 栏位＋双键索引；I 提示/depends_on 只进候选池；2 次跨域成功＋1 次边界检查才 VALIDATED；来源退场→卡重检；Benchmark 成绩不算升迁证据；2026-12-17） |
 | 检索 | 纯树路由为主干＋路由未命中本地 grep 兜底（2026-12-16）——搜正文＋档头 `keywords`/`aliases`（同义别名垫语义落差），不用横向关联／向量 |
 | 路径读取 | 单向、每层只读一次，不回头重读 |
 | 命名规格 | 双前缀：子枝 `mem-skill-<场景>-<子题>.md`、叶 `mem-leaf-<场景>-<叶名>.md`——档名自报角色 |

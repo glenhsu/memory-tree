@@ -11,6 +11,7 @@
   F. 拆分閾值：>50 行或 >3.2KB 警告
   G. 陳舊度（2026-12-16）：檔頭 last_verified 超過 90 天 → WARN stale（缺標記不警告，漸進採用）
   I. 跨枝相似度（2026-12-16）：不同場景枝關鍵詞高度重疊 → HINT 評估抽共用 skill（純提示不擋）
+  K. 三層健康檢查（2026-12-17）：experiences/EXP-* 格式與引用完整性、maturity/experience_refs 升遷證據鏈、wisdom/WIS-* 狀態與來源連動（W5）——證據完整度檢查，不判語義
 
 exit 0＝全過；exit 1＝有 FAIL。
 """
@@ -208,6 +209,73 @@ def main():
         if len(fs) > 1:
             warns.append(f"H 跨檔重複：{fs[0]} ←→ {', '.join(fs[1:])}：「{s[:24]}…」守則應一處全文他處指針")
 
+    # K. 三層健康檢查（2026-12-17 交叉定案）：experiences/（經驗層）＋maturity/experience_refs（升遷鏈）＋wisdom/（智慧層 W1-W5）
+    #    只查證據完整度與引用存在性，不判斷語義上是否真通用；EXP/WIS 檔放子目錄＝樹外，不參與路由/孤兒/命名檢查
+    exp_dir = os.path.join(MEMDIR, "experiences")
+    wis_dir = os.path.join(MEMDIR, "wisdom")
+    exp_results = {}  # 檔名 -> result (SUCCESS/FAILURE)
+    if os.path.isdir(exp_dir):
+        for fn in sorted(os.listdir(exp_dir)):
+            if not (fn.startswith("EXP-") and fn.endswith(".md")):
+                continue
+            try:
+                with open(os.path.join(exp_dir, fn), encoding="utf-8") as fh:
+                    et = fh.read()
+            except OSError:
+                continue
+            if not re.search(r"^id:\s*EXP-", et, re.M):
+                warns.append(f"K 經驗層：experiences/{fn} 缺 id: EXP-… 欄位")
+            rm = re.search(r"^result:\s*(\S+)", et, re.M)
+            if not rm:
+                warns.append(f"K 經驗層：experiences/{fn} 缺 result: SUCCESS|FAILURE")
+            elif rm.group(1).strip(" *`") not in ("SUCCESS", "FAILURE"):
+                warns.append(f"K 經驗層：experiences/{fn} result 應為 SUCCESS|FAILURE（得 {rm.group(1).strip()[:20]}）")
+            else:
+                exp_results[fn] = rm.group(1).strip(" *`")
+            if not re.search(r"^failure_mode:", et, re.M):
+                warns.append(f"K 經驗層：experiences/{fn} 缺 failure_mode（失效邊界/避坑條件，成功也寫觀察到的邊界或 n/a）")
+    exp_exists = lambda name: os.path.isfile(os.path.join(exp_dir, name))
+    for f, t in texts.items():
+        m = re.search(r"^experience_refs:(?:\s*\n((?:\s*-\s*.+\n?)+)|\s*(\S+))", t[:3000], re.M)
+        refs = []
+        if m:
+            block = m.group(1) or m.group(2)
+            refs = re.findall(r"[\w\-\.]+\.md", block)
+        if refs:
+            missing = [r for r in refs if not exp_exists(r)]
+            if missing:
+                warns.append(f"K 升遷鏈：{f} experience_refs 指向不存在的經驗檔：{', '.join(missing)}")
+        succ = [r for r in refs if exp_results.get(r) == "SUCCESS"]
+        mat = re.search(r"^maturity:\s*(\S+)", t[:3000], re.M)
+        mat_v = mat.group(1).strip(" *`") if mat else None
+        if mat_v == "VERIFIED_SOP" and len(succ) < 3:
+            warns.append(f"K 升遷鏈：{f} maturity=VERIFIED_SOP 但獨立 SUCCESS 經驗僅 {len(succ)} 筆（需 ≥3 筆不同任務；重試不算）")
+        elif mat_v == "CANDIDATE" and refs:
+            warns.append(f"K 升遷鏈：{f} maturity=CANDIDATE——達 3 筆獨立 SUCCESS 後人工確認才升 VERIFIED_SOP")
+    wis_count = 0
+    if os.path.isdir(wis_dir):
+        for fn in sorted(os.listdir(wis_dir)):
+            if not (fn.startswith("WIS-") and fn.endswith(".md")):
+                continue
+            wis_count += 1
+            try:
+                with open(os.path.join(wis_dir, fn), encoding="utf-8") as fh:
+                    wt = fh.read()
+            except OSError:
+                continue
+            sm = re.search(r"^status:\s*(\S+)", wt, re.M)
+            if not sm:
+                warns.append(f"K 智慧層：wisdom/{fn} 缺 status: HYPOTHESIS|TESTING|VALIDATED|REJECTED")
+            elif sm.group(1).strip(" *`") not in ("HYPOTHESIS", "TESTING", "VALIDATED", "REJECTED"):
+                warns.append(f"K 智慧層：wisdom/{fn} status 應為 HYPOTHESIS|TESTING|VALIDATED|REJECTED")
+            # W5 連動：來源 SOP 退場/暫停引用 → 智慧卡必須重檢
+            for ref in sorted(set(re.findall(r"mem-[A-Za-z0-9\-]+\.md", wt))):
+                src = texts.get(ref)
+                if src is None:
+                    warns.append(f"K 智慧層：wisdom/{fn} 來源 {ref} 不存在於樹上")
+                elif ref in deprecated_files or "REVIEW_REQUIRED" in src[:1500]:
+                    warns.append(f"W5 重檢：wisdom/{fn} 的來源 {ref} 已退場/暫停引用——高階原則建立在空地基上，重新檢視此卡")
+
     print(f"記憶樹檢查：{len(files)} 檔")
     for w in warns:
         print("⚠ ", w)
@@ -222,7 +290,8 @@ def main():
         if str(_f).endswith("MEMORY.md"):
             root_bytes = len(texts.get(str(_f), "").encode("utf-8"))
             break
-    print(f"SUMMARY: files={len(files)} | root_bytes={root_bytes} | stale={stale_n} | pending_hint={hint_n} | deprecated={dep_n} | warns={len(warns)} | errors={len(fails)}")
+    exp_n = len([x for x in os.listdir(exp_dir) if x.startswith("EXP-") and x.endswith(".md")]) if os.path.isdir(exp_dir) else 0
+    print(f"SUMMARY: files={len(files)} | root_bytes={root_bytes} | stale={stale_n} | pending_hint={hint_n} | deprecated={dep_n} | exp={exp_n} | wisdom={wis_count} | warns={len(warns)} | errors={len(fails)}")
     if fails:
         print(f"FAIL：{len(fails)} 項")
         return 1
