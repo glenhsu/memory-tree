@@ -102,8 +102,8 @@ Two residual risks, handled honestly: index-line drift (fixed by reviewing the i
 | Entry qualification | only [decided] + [verified]; assumptions stay out |
 | Cold start | search community solutions first, write back after execution |
 | Duplicates across branches | don't merge — each branch keeps its own context |
-| Freshness | loop-as-metabolism + light `last_verified` header tag per node (>90 days → WARN; 2026-12-16) |
-| Retrieval | pure tree routing as the main path + local grep fallback when routing misses (2026-12-16); no cross-linking / vectors |
+| Freshness | loop-as-metabolism + node header metadata (`last_verified` + optional `freshness_days` / `depends_on` reverse lookup; > threshold → WARN; 2026-12-16) |
+| Retrieval | pure tree routing as the main path + local grep fallback when routing misses (2026-12-16) — searches body plus header `keywords`/`aliases` (synonym bridge for semantic gaps); no cross-linking / vectors |
 | Path reading | one-way, each layer read exactly once on the way down — no re-reading |
 | Naming | dual prefixes: sub-branch `mem-skill-<scene>-<subtopic>.md`, leaf `mem-leaf-<scene>-<leaf>.md` — filenames self-declare their role |
 | Rule layering | mount each rule at the highest scope where it applies — root = cross-scene, branch = scene, leaf = leaf-specific; wrong layer = architecture bug |

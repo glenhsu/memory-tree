@@ -112,17 +112,19 @@ def main():
         if lines > 50 or size > 5000:
             warns.append(f"F 閾值：{f} {lines} 行/{size}B（>50 行或 ~5KB 應拆）")
 
-    # G. 陳舊度：last_verified 超過 90 天 → WARN（只提示不擋；未標記＝漸進採用不警告）
+    # G. 陳舊度：last_verified 超過 freshness_days（檔內可選覆蓋，預設 90 天）→ WARN stale（待重驗，非已失效；未標記＝漸進採用不警告）
     today = datetime.date.today()
     for f, t in texts.items():
         if f in ("MEMORY.md", "USER.md"):
             continue
         m = re.search(r"last_verified:\s*(\d{4}-\d{2}-\d{2})", t[:1500])
         if m:
+            fd = re.search(r"freshness_days:\s*(\d+)", t[:1500])
+            days = int(fd.group(1)) if fd else 90
             try:
                 d = datetime.date.fromisoformat(m.group(1))
-                if (today - d).days > 90:
-                    warns.append(f"G 陳舊：{f} last_verified {d}（>90 天）——重新驗證後更新標記，或確認已過時修訂")
+                if (today - d).days > days:
+                    warns.append(f"G 陳舊：{f} last_verified {d}（>{days} 天）stale＝待重驗非已失效——重新驗證後更新標記，或由修訂版取代")
             except ValueError:
                 warns.append(f"G 陳舊：{f} last_verified 格式非 YYYY-MM-DD")
 
@@ -155,12 +157,15 @@ def main():
     for i in range(len(names)):
         for j in range(i + 1, len(names)):
             a, b = names[i], names[j]
+            # 判讀過的組合跳過：任一側檔案掛 [I-REVIEWED]（配 [EXTRACTED]/[REJECTED] 記結論）
+            if any("[I-REVIEWED]" in texts[f] for f in scenes[a] + scenes[b]):
+                continue
             ta = set().union(*(terms(texts[f]) for f in scenes[a]))
             tb = set().union(*(terms(texts[f]) for f in scenes[b]))
             shared = ta & tb
             if len(shared) >= 10 and len(shared) / min(len(ta), len(tb), 1) > 0.35:
                 top = sorted(shared)[:6]
-                warns.append(f"I 跨枝相似：「{a}」←→「{b}」共享詞 {len(shared)} 個（{','.join(top)}…）——評估是否抽共用 skill／枝知識升階")
+                warns.append(f"I 跨枝相似：「{a}」←→「{b}」共享詞 {len(shared)} 個（{','.join(top)}…）——是做法/模板相同（可抽共用 skill）？還是只是聊同一件事（保留各自語境不合併）？判讀後掛 [I-REVIEWED]＋[EXTRACTED]/[REJECTED]")
 
     # H. 不重複不變式：≥16 字的相同行跨檔出現（守則應只活在一個層級）
     seen = {}
