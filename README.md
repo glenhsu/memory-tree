@@ -68,6 +68,8 @@ The tree sits on top of the language model to form the agent's brain — model a
 
 The lifeline is the write gate: bad experience compounds too — only verified facts enter, distillation traces back to evidence, wisdom earns its place through application.
 
+**Condensation & distillation (2026-12-16)**: when a branch exceeds three leaves → distill automatically, without asking — discard every run's input variables and outputs, promote stable cross-run process & architecture into an SOP, and leave only a one-line scorecard on the leaf; subsequent runs just follow the SOP, and run content never enters the tree again.
+
 ## Why It Fits Hermes Agent — Memory Tree × Skill Tree
 
 Hermes Agent already runs a learning loop: after a complex task it grows skills by itself, updates those skills in place when reality disagrees, and feeds every task's lessons back into memory. Memory Tree is the shape layer that keeps this loop from fattening:
