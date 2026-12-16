@@ -113,9 +113,23 @@ def main():
             warns.append(f"F 閾值：{f} {lines} 行/{size}B（>50 行或 ~5KB 應拆）")
 
     # G. 陳舊度：last_verified 超過 freshness_days（檔內可選覆蓋，預設 90 天）→ WARN stale（待重驗，非已失效；未標記＝漸進採用不警告）
+    # DEPRECATED 檔案退出健康監控（不列入 stale／I 相似計算），滿 30 天提示可清理
     today = datetime.date.today()
+    deprecated_files = {}
     for f, t in texts.items():
-        if f in ("MEMORY.md", "USER.md"):
+        dm = re.search(r"\[DEPRECATED:([^\]]*)\]", t[:1500])
+        if dm:
+            deprecated_files[f] = dm.group(1)
+            dd = re.search(r"(\d{4}-\d{2}-\d{2})", dm.group(1))
+            if dd:
+                try:
+                    d0 = datetime.date.fromisoformat(dd.group(1))
+                    if (today - d0).days > 30:
+                        warns.append(f"J 退場：{f} [DEPRECATED] 標記超過 30 天，safe to prune（歷史交版本庫）")
+                except ValueError:
+                    pass
+    for f, t in texts.items():
+        if f in ("MEMORY.md", "USER.md") or f in deprecated_files:
             continue
         m = re.search(r"last_verified:\s*(\d{4}-\d{2}-\d{2})", t[:1500])
         if m:
@@ -157,8 +171,24 @@ def main():
     for i in range(len(names)):
         for j in range(i + 1, len(names)):
             a, b = names[i], names[j]
-            # 判讀過的組合跳過：任一側檔案掛 [I-REVIEWED]（配 [EXTRACTED]/[REJECTED] 記結論）
-            if any("[I-REVIEWED]" in texts[f] for f in scenes[a] + scenes[b]):
+            # DEPRECATED 檔案退出 I 相似計算
+            if any(f in deprecated_files for f in scenes[a] + scenes[b]):
+                continue
+            # 判讀過的組合跳過：任一側掛 [I-REVIEWED] 且記錄的節點版本（@last_verified 日期）仍一致；版本不符＝重新提示
+            reviewed = False
+            for f in scenes[a] + scenes[b]:
+                for rm in re.finditer(r"\[I-REVIEWED\][^\n]*", texts[f]):
+                    if a not in rm.group(0) and b not in rm.group(0):
+                        continue
+                    stale_rec = False
+                    for nm in re.finditer(r"([\w\-\.]+\.md)@(\d{4}-\d{2}-\d{2})", rm.group(0)):
+                        rec_date = nm.group(2)
+                        cur = re.search(r"last_verified:\s*(\d{4}-\d{2}-\d{2})", texts.get(nm.group(1), "")[:1500])
+                        if cur and cur.group(1) != rec_date:
+                            stale_rec = True
+                    if not stale_rec:
+                        reviewed = True
+            if reviewed:
                 continue
             ta = set().union(*(terms(texts[f]) for f in scenes[a]))
             tb = set().union(*(terms(texts[f]) for f in scenes[b]))
@@ -183,6 +213,16 @@ def main():
         print("⚠ ", w)
     for x in fails:
         print("✗", x)
+    # 健康摘要行（2026-12-17 定案）：單行總覽，不影響 exit code
+    stale_n = sum(1 for w in warns if w.startswith("G "))
+    dep_n = len(deprecated_files)
+    hint_n = sum(1 for w in warns if w.startswith("I "))
+    root_bytes = 0
+    for _f in files:
+        if str(_f).endswith("MEMORY.md"):
+            root_bytes = len(texts.get(str(_f), "").encode("utf-8"))
+            break
+    print(f"SUMMARY: files={len(files)} | root_bytes={root_bytes} | stale={stale_n} | pending_hint={hint_n} | deprecated={dep_n} | warns={len(warns)} | errors={len(fails)}")
     if fails:
         print(f"FAIL：{len(fails)} 項")
         return 1
